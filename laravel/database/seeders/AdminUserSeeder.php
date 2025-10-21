@@ -16,20 +16,24 @@ class AdminUserSeeder extends Seeder
     public function run()
     {
         // Check if admin user already exists
-        $admin = User::where('name', 'adminCC')->first();
+        $admin = User::where('email', 'admin@campusconnect.com')->first();
 
         if (!$admin) {
             User::create([
-                'name' => 'adminCC',
+                'name' => 'Admin',
                 'email' => 'admin@campusconnect.com',
                 'password' => Hash::make('CCadmin'),
+                'department' => 'Administration',
             ]);
 
             echo "✓ Admin user created successfully!\n";
-            echo "  Username: adminCC\n";
+            echo "  Email: admin@campusconnect.com\n";
             echo "  Password: CCadmin\n";
         } else {
-            echo "✓ Admin user already exists!\n";
+            // Update existing admin password
+            $admin->password = Hash::make('CCadmin');
+            $admin->save();
+            echo "✓ Admin user already exists. Password updated to: CCadmin\n";
         }
     }
 }
