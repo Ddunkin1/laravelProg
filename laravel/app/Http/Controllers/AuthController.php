@@ -16,9 +16,9 @@ class AuthController extends Controller
             'password' => 'required'
         ]);
 
-        // Attempt login with username (assuming it maps to 'name' field)
+        // Attempt login with email
         $credentials = [
-            'name' => $request->username,
+            'email' => $request->username,
             'password' => $request->password
         ];
 

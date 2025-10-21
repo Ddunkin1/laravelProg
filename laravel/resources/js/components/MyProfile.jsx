@@ -26,6 +26,12 @@ function MyProfile() {
         new_password: '',
         confirm_password: ''
     });
+    
+    const [passwordStrength, setPasswordStrength] = useState({
+        score: 0,
+        label: '',
+        color: ''
+    });
 
     useEffect(() => {
         fetchUserProfile();
@@ -81,10 +87,51 @@ function MyProfile() {
     };
 
     const handlePasswordChange = (e) => {
+        const { name, value } = e.target;
         setPasswordData({
             ...passwordData,
-            [e.target.name]: e.target.value
+            [name]: value
         });
+        
+        // Check password strength when typing new password
+        if (name === 'new_password') {
+            checkPasswordStrength(value);
+        }
+    };
+    
+    const checkPasswordStrength = (password) => {
+        let score = 0;
+        if (!password) {
+            setPasswordStrength({ score: 0, label: '', color: '' });
+            return;
+        }
+        
+        // Length check
+        if (password.length >= 8) score++;
+        if (password.length >= 12) score++;
+        
+        // Character variety checks
+        if (/[a-z]/.test(password)) score++; // lowercase
+        if (/[A-Z]/.test(password)) score++; // uppercase
+        if (/[0-9]/.test(password)) score++; // numbers
+        if (/[^a-zA-Z0-9]/.test(password)) score++; // special chars
+        
+        // Set strength label and color
+        let label = '';
+        let color = '';
+        
+        if (score <= 2) {
+            label = 'Weak';
+            color = '#ef4444';
+        } else if (score <= 4) {
+            label = 'Medium';
+            color = '#f59e0b';
+        } else {
+            label = 'Strong';
+            color = '#10b981';
+        }
+        
+        setPasswordStrength({ score, label, color });
     };
 
     const handleSavePersonalInfo = async (e) => {
@@ -116,9 +163,31 @@ function MyProfile() {
 
     const handleChangePassword = async (e) => {
         e.preventDefault();
+        
+        // Check if new password matches confirm password
         if (passwordData.new_password !== passwordData.confirm_password) {
             alert('New passwords do not match!');
             return;
+        }
+        
+        // Check if new password is same as current password
+        if (passwordData.current_password === passwordData.new_password) {
+            alert('New password must be different from current password!');
+            return;
+        }
+        
+        // Check password strength
+        if (passwordStrength.score < 3) {
+            const confirm = window.confirm(
+                'Your password is ' + passwordStrength.label + '. ' +
+                'A strong password should have:\n' +
+                '- At least 8 characters\n' +
+                '- Uppercase and lowercase letters\n' +
+                '- Numbers\n' +
+                '- Special characters\n\n' +
+                'Do you want to continue with this password?'
+            );
+            if (!confirm) return;
         }
         try {
             await api.post('/user/change-password', {
@@ -542,7 +611,33 @@ function MyProfile() {
                                             minLength="8"
                                             style={{ padding: '0.75rem' }}
                                         />
-                                        <small className="text-muted">Minimum 8 characters</small>
+                                        {passwordStrength.label && (
+                                            <div className="mt-2">
+                                                <div className="d-flex justify-content-between align-items-center mb-1">
+                                                    <small className="text-muted">Password Strength:</small>
+                                                    <small style={{ color: passwordStrength.color, fontWeight: '600' }}>
+                                                        {passwordStrength.label}
+                                                    </small>
+                                                </div>
+                                                <div style={{ 
+                                                    width: '100%', 
+                                                    height: '4px', 
+                                                    backgroundColor: '#e5e7eb',
+                                                    borderRadius: '2px',
+                                                    overflow: 'hidden'
+                                                }}>
+                                                    <div style={{
+                                                        width: `${(passwordStrength.score / 6) * 100}%`,
+                                                        height: '100%',
+                                                        backgroundColor: passwordStrength.color,
+                                                        transition: 'all 0.3s ease'
+                                                    }}></div>
+                                                </div>
+                                            </div>
+                                        )}
+                                        <small className="text-muted d-block mt-1">
+                                            Use 8+ characters with uppercase, lowercase, numbers & symbols
+                                        </small>
                                     </div>
                                     <div className="mb-3">
                                         <label className="form-label fw-medium">Confirm New Password *</label>

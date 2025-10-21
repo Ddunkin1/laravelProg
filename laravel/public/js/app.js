@@ -68837,6 +68837,14 @@ function MyProfile() {
     _useState20 = _slicedToArray(_useState19, 2),
     passwordData = _useState20[0],
     setPasswordData = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      score: 0,
+      label: '',
+      color: ''
+    }),
+    _useState22 = _slicedToArray(_useState21, 2),
+    passwordStrength = _useState22[0],
+    setPasswordStrength = _useState22[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
     fetchUserProfile();
     fetchActivityLogs();
@@ -68921,7 +68929,55 @@ function MyProfile() {
     setPersonalInfo(_objectSpread(_objectSpread({}, personalInfo), {}, _defineProperty({}, e.target.name, e.target.value)));
   };
   var handlePasswordChange = function handlePasswordChange(e) {
-    setPasswordData(_objectSpread(_objectSpread({}, passwordData), {}, _defineProperty({}, e.target.name, e.target.value)));
+    var _e$target = e.target,
+      name = _e$target.name,
+      value = _e$target.value;
+    setPasswordData(_objectSpread(_objectSpread({}, passwordData), {}, _defineProperty({}, name, value)));
+
+    // Check password strength when typing new password
+    if (name === 'new_password') {
+      checkPasswordStrength(value);
+    }
+  };
+  var checkPasswordStrength = function checkPasswordStrength(password) {
+    var score = 0;
+    if (!password) {
+      setPasswordStrength({
+        score: 0,
+        label: '',
+        color: ''
+      });
+      return;
+    }
+
+    // Length check
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+
+    // Character variety checks
+    if (/[a-z]/.test(password)) score++; // lowercase
+    if (/[A-Z]/.test(password)) score++; // uppercase
+    if (/[0-9]/.test(password)) score++; // numbers
+    if (/[^a-zA-Z0-9]/.test(password)) score++; // special chars
+
+    // Set strength label and color
+    var label = '';
+    var color = '';
+    if (score <= 2) {
+      label = 'Weak';
+      color = '#ef4444';
+    } else if (score <= 4) {
+      label = 'Medium';
+      color = '#f59e0b';
+    } else {
+      label = 'Strong';
+      color = '#10b981';
+    }
+    setPasswordStrength({
+      score: score,
+      label: label,
+      color: color
+    });
   };
   var handleSavePersonalInfo = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(e) {
@@ -68969,11 +69025,13 @@ function MyProfile() {
   }();
   var handleChangePassword = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(e) {
-      var _t4;
+      var confirm, _t4;
       return _regenerator().w(function (_context4) {
         while (1) switch (_context4.p = _context4.n) {
           case 0:
             e.preventDefault();
+
+            // Check if new password matches confirm password
             if (!(passwordData.new_password !== passwordData.confirm_password)) {
               _context4.n = 1;
               break;
@@ -68981,13 +69039,31 @@ function MyProfile() {
             alert('New passwords do not match!');
             return _context4.a(2);
           case 1:
-            _context4.p = 1;
-            _context4.n = 2;
+            if (!(passwordData.current_password === passwordData.new_password)) {
+              _context4.n = 2;
+              break;
+            }
+            alert('New password must be different from current password!');
+            return _context4.a(2);
+          case 2:
+            if (!(passwordStrength.score < 3)) {
+              _context4.n = 3;
+              break;
+            }
+            confirm = window.confirm('Your password is ' + passwordStrength.label + '. ' + 'A strong password should have:\n' + '- At least 8 characters\n' + '- Uppercase and lowercase letters\n' + '- Numbers\n' + '- Special characters\n\n' + 'Do you want to continue with this password?');
+            if (confirm) {
+              _context4.n = 3;
+              break;
+            }
+            return _context4.a(2);
+          case 3:
+            _context4.p = 3;
+            _context4.n = 4;
             return _api_axios__WEBPACK_IMPORTED_MODULE_1__["default"].post('/user/change-password', {
               current_password: passwordData.current_password,
               new_password: passwordData.new_password
             });
-          case 2:
+          case 4:
             showSuccess('Password changed successfully!');
             setShowPasswordModal(false);
             fetchActivityLogs();
@@ -68996,17 +69072,17 @@ function MyProfile() {
               new_password: '',
               confirm_password: ''
             });
-            _context4.n = 4;
+            _context4.n = 6;
             break;
-          case 3:
-            _context4.p = 3;
+          case 5:
+            _context4.p = 5;
             _t4 = _context4.v;
             console.error('Error changing password:', _t4);
             alert('Failed to change password. Please check your current password.');
-          case 4:
+          case 6:
             return _context4.a(2);
         }
-      }, _callee4, null, [[1, 3]]);
+      }, _callee4, null, [[3, 5]]);
     }));
     return function handleChangePassword(_x2) {
       return _ref4.apply(this, arguments);
@@ -69641,9 +69717,40 @@ function MyProfile() {
                   style: {
                     padding: '0.75rem'
                   }
+                }), passwordStrength.label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                  className: "mt-2",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                    className: "d-flex justify-content-between align-items-center mb-1",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("small", {
+                      className: "text-muted",
+                      children: "Password Strength:"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("small", {
+                      style: {
+                        color: passwordStrength.color,
+                        fontWeight: '600'
+                      },
+                      children: passwordStrength.label
+                    })]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                    style: {
+                      width: '100%',
+                      height: '4px',
+                      backgroundColor: '#e5e7eb',
+                      borderRadius: '2px',
+                      overflow: 'hidden'
+                    },
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                      style: {
+                        width: "".concat(passwordStrength.score / 6 * 100, "%"),
+                        height: '100%',
+                        backgroundColor: passwordStrength.color,
+                        transition: 'all 0.3s ease'
+                      }
+                    })
+                  })]
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("small", {
-                  className: "text-muted",
-                  children: "Minimum 8 characters"
+                  className: "text-muted d-block mt-1",
+                  children: "Use 8+ characters with uppercase, lowercase, numbers & symbols"
                 })]
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
                 className: "mb-3",
