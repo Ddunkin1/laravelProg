@@ -66731,63 +66731,53 @@ function DashboardNew() {
     };
   }();
 
-  // Prepare chart data - Real data based on creation dates
-  var getEnrollmentTrendData = function getEnrollmentTrendData() {
-    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // Get calendar data for current month
+  var getCalendarData = function getCalendarData() {
     var currentDate = new Date();
     var currentMonth = currentDate.getMonth();
     var currentYear = currentDate.getFullYear();
-    var last6Months = [];
-    var monthYearPairs = [];
+    var today = currentDate.getDate();
 
-    // Get last 6 months with year
-    for (var i = 5; i >= 0; i--) {
-      var date = new Date(currentYear, currentMonth - i, 1);
-      var monthIndex = date.getMonth();
-      var year = date.getFullYear();
-      last6Months.push(months[monthIndex]);
-      monthYearPairs.push({
-        month: monthIndex,
-        year: year
-      });
+    // Get first day of month and total days
+    var firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    var daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    // Create calendar grid
+    var calendarDays = [];
+
+    // Add empty cells for days before month starts
+    for (var i = 0; i < firstDay; i++) {
+      calendarDays.push(null);
     }
 
-    // Count actual students created in each month
-    var studentData = monthYearPairs.map(function (_ref2) {
-      var month = _ref2.month,
-        year = _ref2.year;
-      return students.filter(function (student) {
+    // Add days of the month with counts
+    var _loop = function _loop(day) {
+      var studentsAdded = students.filter(function (student) {
         if (!student.created_at) return false;
         var createdDate = new Date(student.created_at);
-        return createdDate.getMonth() === month && createdDate.getFullYear() === year;
+        return createdDate.getDate() === day && createdDate.getMonth() === currentMonth && createdDate.getFullYear() === currentYear;
       }).length;
-    });
-
-    // Count actual faculty created in each month
-    var facultyData = monthYearPairs.map(function (_ref3) {
-      var month = _ref3.month,
-        year = _ref3.year;
-      return faculties.filter(function (faculty) {
+      var facultiesAdded = faculties.filter(function (faculty) {
         if (!faculty.created_at) return false;
         var createdDate = new Date(faculty.created_at);
-        return createdDate.getMonth() === month && createdDate.getFullYear() === year;
+        return createdDate.getDate() === day && createdDate.getMonth() === currentMonth && createdDate.getFullYear() === currentYear;
       }).length;
-    });
+      calendarDays.push({
+        day: day,
+        studentsAdded: studentsAdded,
+        facultiesAdded: facultiesAdded,
+        isToday: day === today
+      });
+    };
+    for (var day = 1; day <= daysInMonth; day++) {
+      _loop(day);
+    }
     return {
-      labels: last6Months,
-      datasets: [{
-        label: 'Students Added',
-        data: studentData,
-        backgroundColor: '#6f4c9a',
-        borderColor: '#6f4c9a',
-        borderWidth: 1
-      }, {
-        label: 'Faculty Added',
-        data: facultyData,
-        backgroundColor: '#8b7ab8',
-        borderColor: '#8b7ab8',
-        borderWidth: 1
-      }]
+      monthName: currentDate.toLocaleDateString('en-US', {
+        month: 'long',
+        year: 'numeric'
+      }),
+      days: calendarDays
     };
   };
   var getDepartmentDistribution = function getDepartmentDistribution() {
@@ -66802,7 +66792,7 @@ function DashboardNew() {
       datasets: [{
         label: 'Students per Department',
         data: Object.values(deptCounts),
-        backgroundColor: ['#6f4c9a', '#8b7ab8', '#a89cc8', '#c5bed8', '#e2dfe8'],
+        backgroundColor: '#6f4c9a',
         borderWidth: 0
       }]
     };
@@ -67057,10 +67047,10 @@ function DashboardNew() {
           })
         })
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
       className: "row g-3 mb-4",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "col-12 col-lg-8",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        className: "col-12",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
           className: "card",
           style: {
@@ -67070,24 +67060,134 @@ function DashboardNew() {
           },
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
             className: "card-body",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
-              className: "fw-bold mb-3",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              className: "d-flex justify-content-between align-items-center mb-3",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+                className: "fw-bold mb-0",
+                style: {
+                  color: '#140d1b'
+                },
+                children: getCalendarData().monthName
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                className: "d-flex gap-2",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  className: "d-flex align-items-center",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                    style: {
+                      width: '12px',
+                      height: '12px',
+                      backgroundColor: '#10b981',
+                      borderRadius: '2px',
+                      marginRight: '6px'
+                    }
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("small", {
+                    style: {
+                      fontSize: '0.75rem',
+                      color: '#6b7280'
+                    },
+                    children: "Students"
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  className: "d-flex align-items-center",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                    style: {
+                      width: '12px',
+                      height: '12px',
+                      backgroundColor: '#8b7ab8',
+                      borderRadius: '2px',
+                      marginRight: '6px'
+                    }
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("small", {
+                    style: {
+                      fontSize: '0.75rem',
+                      color: '#6b7280'
+                    },
+                    children: "Faculties"
+                  })]
+                })]
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
               style: {
-                color: '#140d1b'
+                display: 'grid',
+                gridTemplateColumns: 'repeat(7, 1fr)',
+                gap: '1px',
+                backgroundColor: '#e5e7eb',
+                border: '1px solid #e5e7eb'
               },
-              children: "\uD83D\uDCCA New Enrollments (Last 6 Months)"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              style: {
-                height: '300px'
-              },
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_chartjs_2__WEBPACK_IMPORTED_MODULE_3__.Bar, {
-                data: getEnrollmentTrendData(),
-                options: chartOptions
-              })
+              children: [['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (day) {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                  style: {
+                    backgroundColor: '#f9fafb',
+                    padding: '0.75rem',
+                    textAlign: 'center',
+                    fontWeight: '600',
+                    fontSize: '0.75rem',
+                    color: '#6b7280',
+                    textTransform: 'uppercase'
+                  },
+                  children: day
+                }, day);
+              }), getCalendarData().days.map(function (dayData, index) {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                  style: {
+                    backgroundColor: 'white',
+                    minHeight: '100px',
+                    padding: '0.5rem',
+                    position: 'relative'
+                  },
+                  children: dayData ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      style: {
+                        fontSize: '0.875rem',
+                        fontWeight: dayData.isToday ? '700' : '500',
+                        color: dayData.isToday ? '#6f4c9a' : '#374151',
+                        marginBottom: '0.5rem'
+                      },
+                      children: dayData.day
+                    }), dayData.studentsAdded > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                      style: {
+                        backgroundColor: '#d1fae5',
+                        border: '1px solid #10b981',
+                        borderRadius: '4px',
+                        padding: '4px 6px',
+                        marginBottom: '4px',
+                        fontSize: '0.7rem',
+                        color: '#065f46',
+                        fontWeight: '500'
+                      },
+                      children: [dayData.studentsAdded, " Student", dayData.studentsAdded > 1 ? 's' : '']
+                    }), dayData.facultiesAdded > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                      style: {
+                        backgroundColor: '#ede9fe',
+                        border: '1px solid #8b7ab8',
+                        borderRadius: '4px',
+                        padding: '4px 6px',
+                        fontSize: '0.7rem',
+                        color: '#5b21b6',
+                        fontWeight: '500'
+                      },
+                      children: [dayData.facultiesAdded, " Facult", dayData.facultiesAdded > 1 ? 'ies' : 'y']
+                    }), dayData.isToday && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      style: {
+                        position: 'absolute',
+                        top: '0.5rem',
+                        right: '0.5rem',
+                        width: '6px',
+                        height: '6px',
+                        backgroundColor: '#6f4c9a',
+                        borderRadius: '50%'
+                      }
+                    })]
+                  }) : null
+                }, index);
+              })]
             })]
           })
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "row g-3 mb-4",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
         className: "col-12 col-lg-4",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
           className: "card",
@@ -67115,11 +67215,8 @@ function DashboardNew() {
             })]
           })
         })
-      })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-      className: "row g-3 mb-4",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "col-12",
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        className: "col-12 col-lg-8",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
           className: "card",
           style: {
@@ -67146,7 +67243,7 @@ function DashboardNew() {
             })]
           })
         })
-      })
+      })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
       className: "row g-3",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {

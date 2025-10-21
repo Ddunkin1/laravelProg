@@ -85,60 +85,54 @@ function DashboardNew() {
         }
     };
 
-    // Prepare chart data - Real data based on creation dates
-    const getEnrollmentTrendData = () => {
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    // Get calendar data for current month
+    const getCalendarData = () => {
         const currentDate = new Date();
         const currentMonth = currentDate.getMonth();
         const currentYear = currentDate.getFullYear();
-        const last6Months = [];
-        const monthYearPairs = [];
+        const today = currentDate.getDate();
         
-        // Get last 6 months with year
-        for (let i = 5; i >= 0; i--) {
-            const date = new Date(currentYear, currentMonth - i, 1);
-            const monthIndex = date.getMonth();
-            const year = date.getFullYear();
-            last6Months.push(months[monthIndex]);
-            monthYearPairs.push({ month: monthIndex, year: year });
+        // Get first day of month and total days
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        
+        // Create calendar grid
+        const calendarDays = [];
+        
+        // Add empty cells for days before month starts
+        for (let i = 0; i < firstDay; i++) {
+            calendarDays.push(null);
         }
         
-        // Count actual students created in each month
-        const studentData = monthYearPairs.map(({ month, year }) => {
-            return students.filter(student => {
+        // Add days of the month with counts
+        for (let day = 1; day <= daysInMonth; day++) {
+            const studentsAdded = students.filter(student => {
                 if (!student.created_at) return false;
                 const createdDate = new Date(student.created_at);
-                return createdDate.getMonth() === month && createdDate.getFullYear() === year;
+                return createdDate.getDate() === day && 
+                       createdDate.getMonth() === currentMonth && 
+                       createdDate.getFullYear() === currentYear;
             }).length;
-        });
-        
-        // Count actual faculty created in each month
-        const facultyData = monthYearPairs.map(({ month, year }) => {
-            return faculties.filter(faculty => {
+            
+            const facultiesAdded = faculties.filter(faculty => {
                 if (!faculty.created_at) return false;
                 const createdDate = new Date(faculty.created_at);
-                return createdDate.getMonth() === month && createdDate.getFullYear() === year;
+                return createdDate.getDate() === day && 
+                       createdDate.getMonth() === currentMonth && 
+                       createdDate.getFullYear() === currentYear;
             }).length;
-        });
+            
+            calendarDays.push({
+                day,
+                studentsAdded,
+                facultiesAdded,
+                isToday: day === today
+            });
+        }
         
         return {
-            labels: last6Months,
-            datasets: [
-                {
-                    label: 'Students Added',
-                    data: studentData,
-                    backgroundColor: '#6f4c9a',
-                    borderColor: '#6f4c9a',
-                    borderWidth: 1
-                },
-                {
-                    label: 'Faculty Added',
-                    data: facultyData,
-                    backgroundColor: '#8b7ab8',
-                    borderColor: '#8b7ab8',
-                    borderWidth: 1
-                }
-            ]
+            monthName: currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+            days: calendarDays
         };
     };
 
@@ -154,13 +148,7 @@ function DashboardNew() {
             datasets: [{
                 label: 'Students per Department',
                 data: Object.values(deptCounts),
-                backgroundColor: [
-                    '#6f4c9a',
-                    '#8b7ab8',
-                    '#a89cc8',
-                    '#c5bed8',
-                    '#e2dfe8'
-                ],
+                backgroundColor: '#6f4c9a',
                 borderWidth: 0
             }]
         };
@@ -293,16 +281,133 @@ function DashboardNew() {
 
             {/* Charts Row 1 */}
             <div className="row g-3 mb-4">
-                <div className="col-12 col-lg-8">
+                <div className="col-12">
                     <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
                         <div className="card-body">
-                            <h5 className="fw-bold mb-3" style={{ color: '#140d1b' }}>📊 New Enrollments (Last 6 Months)</h5>
-                            <div style={{ height: '300px' }}>
-                                <Bar data={getEnrollmentTrendData()} options={chartOptions} />
+                            {/* Calendar Header */}
+                            <div className="d-flex justify-content-between align-items-center mb-3">
+                                <h5 className="fw-bold mb-0" style={{ color: '#140d1b' }}>{getCalendarData().monthName}</h5>
+                                <div className="d-flex gap-2">
+                                    <div className="d-flex align-items-center">
+                                        <div style={{
+                                            width: '12px',
+                                            height: '12px',
+                                            backgroundColor: '#10b981',
+                                            borderRadius: '2px',
+                                            marginRight: '6px'
+                                        }}></div>
+                                        <small style={{ fontSize: '0.75rem', color: '#6b7280' }}>Students</small>
+                                    </div>
+                                    <div className="d-flex align-items-center">
+                                        <div style={{
+                                            width: '12px',
+                                            height: '12px',
+                                            backgroundColor: '#8b7ab8',
+                                            borderRadius: '2px',
+                                            marginRight: '6px'
+                                        }}></div>
+                                        <small style={{ fontSize: '0.75rem', color: '#6b7280' }}>Faculties</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {/* Calendar Grid */}
+                            <div style={{ 
+                                display: 'grid', 
+                                gridTemplateColumns: 'repeat(7, 1fr)',
+                                gap: '1px',
+                                backgroundColor: '#e5e7eb',
+                                border: '1px solid #e5e7eb'
+                            }}>
+                                {/* Day Headers */}
+                                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                                    <div key={day} style={{
+                                        backgroundColor: '#f9fafb',
+                                        padding: '0.75rem',
+                                        textAlign: 'center',
+                                        fontWeight: '600',
+                                        fontSize: '0.75rem',
+                                        color: '#6b7280',
+                                        textTransform: 'uppercase'
+                                    }}>
+                                        {day}
+                                    </div>
+                                ))}
+                                
+                                {/* Calendar Days */}
+                                {getCalendarData().days.map((dayData, index) => (
+                                    <div key={index} style={{
+                                        backgroundColor: 'white',
+                                        minHeight: '100px',
+                                        padding: '0.5rem',
+                                        position: 'relative'
+                                    }}>
+                                        {dayData ? (
+                                            <>
+                                                <div style={{
+                                                    fontSize: '0.875rem',
+                                                    fontWeight: dayData.isToday ? '700' : '500',
+                                                    color: dayData.isToday ? '#6f4c9a' : '#374151',
+                                                    marginBottom: '0.5rem'
+                                                }}>
+                                                    {dayData.day}
+                                                </div>
+                                                
+                                                {/* Student Events */}
+                                                {dayData.studentsAdded > 0 && (
+                                                    <div style={{
+                                                        backgroundColor: '#d1fae5',
+                                                        border: '1px solid #10b981',
+                                                        borderRadius: '4px',
+                                                        padding: '4px 6px',
+                                                        marginBottom: '4px',
+                                                        fontSize: '0.7rem',
+                                                        color: '#065f46',
+                                                        fontWeight: '500'
+                                                    }}>
+                                                        {dayData.studentsAdded} Student{dayData.studentsAdded > 1 ? 's' : ''}
+                                                    </div>
+                                                )}
+                                                
+                                                {/* Faculty Events */}
+                                                {dayData.facultiesAdded > 0 && (
+                                                    <div style={{
+                                                        backgroundColor: '#ede9fe',
+                                                        border: '1px solid #8b7ab8',
+                                                        borderRadius: '4px',
+                                                        padding: '4px 6px',
+                                                        fontSize: '0.7rem',
+                                                        color: '#5b21b6',
+                                                        fontWeight: '500'
+                                                    }}>
+                                                        {dayData.facultiesAdded} Facult{dayData.facultiesAdded > 1 ? 'ies' : 'y'}
+                                                    </div>
+                                                )}
+                                                
+                                                {/* Today Indicator */}
+                                                {dayData.isToday && (
+                                                    <div style={{
+                                                        position: 'absolute',
+                                                        top: '0.5rem',
+                                                        right: '0.5rem',
+                                                        width: '6px',
+                                                        height: '6px',
+                                                        backgroundColor: '#6f4c9a',
+                                                        borderRadius: '50%'
+                                                    }}></div>
+                                                )}
+                                            </>
+                                        ) : null}
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            {/* Charts Row 2 */}
+            <div className="row g-3 mb-4">
                 <div className="col-12 col-lg-4">
                     <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
                         <div className="card-body">
@@ -313,11 +418,7 @@ function DashboardNew() {
                         </div>
                     </div>
                 </div>
-            </div>
-
-            {/* Charts Row 2 */}
-            <div className="row g-3 mb-4">
-                <div className="col-12">
+                <div className="col-12 col-lg-8">
                     <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
                         <div className="card-body">
                             <h5 className="fw-bold mb-3" style={{ color: '#140d1b' }}>🎓 Students by Department</h5>
