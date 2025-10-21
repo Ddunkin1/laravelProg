@@ -7,6 +7,7 @@ use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,3 +49,11 @@ Route::apiResource('departments', DepartmentController::class);
 // Course Routes
 Route::apiResource('courses', CourseController::class);
 Route::get('courses/department/{departmentId}', [CourseController::class, 'byDepartment']);
+
+// User Profile Routes (Protected)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('user', [UserController::class, 'getProfile']);
+    Route::post('user/update-profile', [UserController::class, 'updateProfile']);
+    Route::post('user/change-password', [UserController::class, 'changePassword']);
+    Route::get('user/activity-log', [UserController::class, 'getActivityLog']);
+});
