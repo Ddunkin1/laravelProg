@@ -185,22 +185,21 @@ function StudentsListFigma() {
     if (loading) return <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading...</span></div></div>;
 
     return (
-        <div className="container-fluid" style={{ backgroundColor: '#f8f9fa', minHeight: '100vh', padding: '2rem' }}>
+        <div className="container-fluid" style={{ backgroundColor: '#faf8fc', minHeight: '100vh', padding: '2rem' }}>
             {/* Page Header */}
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h1 className="h3 fw-bold mb-1" style={{ color: '#1a1a1a' }}>Students</h1>
-                    <p className="text-muted mb-0" style={{ fontSize: '0.9rem' }}>Manage student records and information</p>
+                    <h1 className="h3 fw-bold mb-1" style={{ color: '#140d1b' }}>Students</h1>
+                    <p className="text-muted mb-0" style={{ fontSize: '0.875rem' }}>Manage student records and information</p>
                 </div>
                 <button 
                     className="btn btn-primary d-flex align-items-center gap-2" 
                     style={{ 
-                        backgroundColor: '#6366f1', 
+                        backgroundColor: '#6f4c9a', 
                         border: 'none',
-                        padding: '0.625rem 1.25rem',
+                        padding: '0.5rem 1.5rem',
                         borderRadius: '8px',
-                        fontWeight: '500',
-                        boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
+                        fontWeight: '500'
                     }}
                     onClick={() => handleOpenModal()}
                 >
@@ -211,15 +210,14 @@ function StudentsListFigma() {
 
             {/* Filters Card */}
             <div className="card mb-4" style={{ 
-                border: '1px solid #e5e7eb', 
+                border: '1px solid #dacfe7', 
                 borderRadius: '12px', 
-                backgroundColor: 'white',
-                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
+                backgroundColor: 'white'
             }}>
                 <div className="card-body" style={{ padding: '1.5rem' }}>
                     <div className="row g-3">
                         <div className="col-md-4">
-                            <label className="form-label fw-semibold mb-2" style={{ fontSize: '0.875rem', color: '#374151' }}>Search</label>
+                            <label className="form-label fw-bold mb-2" style={{ fontSize: '0.875rem', color: '#140d1b' }}>Search</label>
                             <input 
                                 type="text" 
                                 className="form-control" 
@@ -227,23 +225,23 @@ function StudentsListFigma() {
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 style={{
-                                    border: '1px solid #d1d5db',
+                                    border: '1px solid #dacfe7',
                                     borderRadius: '8px',
-                                    padding: '0.625rem 0.875rem',
+                                    padding: '0.75rem',
                                     fontSize: '0.875rem'
                                 }}
                             />
                         </div>
                         <div className="col-md-4">
-                            <label className="form-label fw-semibold mb-2" style={{ fontSize: '0.875rem', color: '#374151' }}>Filter by Department</label>
+                            <label className="form-label fw-bold mb-2" style={{ fontSize: '0.875rem', color: '#140d1b' }}>Filter by Department</label>
                             <select 
                                 className="form-select"
                                 value={filterDepartment}
                                 onChange={(e) => setFilterDepartment(e.target.value)}
                                 style={{
-                                    border: '1px solid #d1d5db',
+                                    border: '1px solid #dacfe7',
                                     borderRadius: '8px',
-                                    padding: '0.625rem 0.875rem',
+                                    padding: '0.75rem',
                                     fontSize: '0.875rem'
                                 }}
                             >
@@ -254,15 +252,15 @@ function StudentsListFigma() {
                             </select>
                         </div>
                         <div className="col-md-4">
-                            <label className="form-label fw-semibold mb-2" style={{ fontSize: '0.875rem', color: '#374151' }}>Filter by Year Level</label>
+                            <label className="form-label fw-bold mb-2" style={{ fontSize: '0.875rem', color: '#140d1b' }}>Filter by Year Level</label>
                             <select 
                                 className="form-select"
                                 value={filterYearLevel}
                                 onChange={(e) => setFilterYearLevel(e.target.value)}
                                 style={{
-                                    border: '1px solid #d1d5db',
+                                    border: '1px solid #dacfe7',
                                     borderRadius: '8px',
-                                    padding: '0.625rem 0.875rem',
+                                    padding: '0.75rem',
                                     fontSize: '0.875rem'
                                 }}
                             >

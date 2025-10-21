@@ -67665,7 +67665,7 @@ function FacultiesListFigma() {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
     className: "container-fluid",
     style: {
-      backgroundColor: '#f8f9fa',
+      backgroundColor: '#faf8fc',
       minHeight: '100vh',
       padding: '2rem'
     },
@@ -67675,25 +67675,24 @@ function FacultiesListFigma() {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
           className: "h3 fw-bold mb-1",
           style: {
-            color: '#1a1a1a'
+            color: '#140d1b'
           },
           children: "Faculties"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
           className: "text-muted mb-0",
           style: {
-            fontSize: '0.9rem'
+            fontSize: '0.875rem'
           },
-          children: "Manage faculty members and information"
+          children: "Manage faculty records and information"
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
         className: "btn btn-primary d-flex align-items-center gap-2",
         style: {
-          backgroundColor: '#6366f1',
+          backgroundColor: '#6f4c9a',
           border: 'none',
-          padding: '0.625rem 1.25rem',
+          padding: '0.5rem 1.5rem',
           borderRadius: '8px',
-          fontWeight: '500',
-          boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
+          fontWeight: '500'
         },
         onClick: function onClick() {
           return handleOpenModal();
@@ -67710,10 +67709,9 @@ function FacultiesListFigma() {
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
       className: "card mb-4",
       style: {
-        border: '1px solid #e5e7eb',
+        border: '1px solid #dacfe7',
         borderRadius: '12px',
-        backgroundColor: 'white',
-        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
+        backgroundColor: 'white'
       },
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
         className: "card-body",
@@ -67725,10 +67723,10 @@ function FacultiesListFigma() {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
             className: "col-md-6",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              className: "form-label fw-semibold mb-2",
+              className: "form-label fw-bold mb-2",
               style: {
                 fontSize: '0.875rem',
-                color: '#374151'
+                color: '#140d1b'
               },
               children: "Search"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
@@ -67740,19 +67738,19 @@ function FacultiesListFigma() {
                 return setSearchTerm(e.target.value);
               },
               style: {
-                border: '1px solid #d1d5db',
+                border: '1px solid #dacfe7',
                 borderRadius: '8px',
-                padding: '0.625rem 0.875rem',
+                padding: '0.75rem',
                 fontSize: '0.875rem'
               }
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
             className: "col-md-6",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              className: "form-label fw-semibold mb-2",
+              className: "form-label fw-bold mb-2",
               style: {
                 fontSize: '0.875rem',
-                color: '#374151'
+                color: '#140d1b'
               },
               children: "Filter by Department"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
@@ -67762,9 +67760,9 @@ function FacultiesListFigma() {
                 return setFilterDepartment(e.target.value);
               },
               style: {
-                border: '1px solid #d1d5db',
+                border: '1px solid #dacfe7',
                 borderRadius: '8px',
-                padding: '0.625rem 0.875rem',
+                padding: '0.75rem',
                 fontSize: '0.875rem'
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
@@ -68461,9 +68459,45 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function Help() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('getting-started'),
+    _useState2 = _slicedToArray(_useState, 2),
+    activeTab = _useState2[0],
+    setActiveTab = _useState2[1];
+  var tabs = [{
+    id: 'getting-started',
+    label: 'Getting Started',
+    icon: '🚀'
+  }, {
+    id: 'faq',
+    label: 'FAQ',
+    icon: '❓'
+  }, {
+    id: 'contact',
+    label: 'Contact Support',
+    icon: '📧'
+  }];
+  var faqs = [{
+    question: 'How do I add a new student?',
+    answer: 'Navigate to the Students page and click the "Add New Student" button. Fill in the required information and click Save.'
+  }, {
+    question: 'How do I archive a record?',
+    answer: 'Click the "Archive" button next to any student or faculty record. Archived records can be restored from the Archives section in Settings.'
+  }, {
+    question: 'How do I change my password?',
+    answer: 'Go to My Profile, click the "Change Password" button, enter your current password and new password, then save.'
+  }, {
+    question: 'How do I filter students by department?',
+    answer: 'On the Students page, use the "Filter by Department" dropdown to select a specific department. You can also filter by year level.'
+  }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
     className: "container-fluid",
     style: {
@@ -68476,21 +68510,379 @@ function Help() {
       style: {
         color: '#140d1b'
       },
-      children: "Help"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      children: "Help & Support"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
       className: "card",
       style: {
         border: '1px solid #dacfe7',
         borderRadius: '12px',
         backgroundColor: 'white'
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-        className: "card-body",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
-          className: "text-muted",
-          children: "Help page coming soon..."
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "card-header bg-white",
+        style: {
+          borderBottom: '2px solid #ede7f3'
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("ul", {
+          className: "nav nav-tabs card-header-tabs",
+          style: {
+            borderBottom: 'none'
+          },
+          children: tabs.map(function (tab) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("li", {
+              className: "nav-item",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("button", {
+                className: "nav-link ".concat(activeTab === tab.id ? 'active' : ''),
+                onClick: function onClick() {
+                  return setActiveTab(tab.id);
+                },
+                style: {
+                  border: 'none',
+                  backgroundColor: activeTab === tab.id ? '#6f4c9a' : 'transparent',
+                  color: activeTab === tab.id ? 'white' : '#140d1b',
+                  borderRadius: '8px',
+                  marginRight: '0.5rem',
+                  fontWeight: activeTab === tab.id ? '600' : '400',
+                  padding: '0.5rem 1rem'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                  className: "me-2",
+                  children: tab.icon
+                }), tab.label]
+              })
+            }, tab.id);
+          })
         })
-      })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "card-body p-4",
+        children: [activeTab === 'getting-started' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
+            className: "fw-bold mb-4",
+            style: {
+              color: '#140d1b'
+            },
+            children: "Getting Started with CampusConnect"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "row g-3",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "col-md-6",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "p-3",
+                style: {
+                  backgroundColor: '#faf8fc',
+                  borderRadius: '8px'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+                  className: "fw-bold mb-2",
+                  style: {
+                    color: '#6f4c9a'
+                  },
+                  children: "\uD83D\uDCDA Managing Students"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+                  className: "text-muted mb-0",
+                  style: {
+                    fontSize: '0.875rem'
+                  },
+                  children: "Add, edit, view, and archive student records. Filter by department and year level for easy management."
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "col-md-6",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "p-3",
+                style: {
+                  backgroundColor: '#faf8fc',
+                  borderRadius: '8px'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+                  className: "fw-bold mb-2",
+                  style: {
+                    color: '#6f4c9a'
+                  },
+                  children: "\uD83D\uDC68\u200D\uD83C\uDFEB Managing Faculty"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+                  className: "text-muted mb-0",
+                  style: {
+                    fontSize: '0.875rem'
+                  },
+                  children: "Manage faculty members, assign departments, and track their information efficiently."
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "col-md-6",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "p-3",
+                style: {
+                  backgroundColor: '#faf8fc',
+                  borderRadius: '8px'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+                  className: "fw-bold mb-2",
+                  style: {
+                    color: '#6f4c9a'
+                  },
+                  children: "\uD83D\uDCCA Dashboard Analytics"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+                  className: "text-muted mb-0",
+                  style: {
+                    fontSize: '0.875rem'
+                  },
+                  children: "View enrollment statistics, calendar events, and department distribution at a glance."
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "col-md-6",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "p-3",
+                style: {
+                  backgroundColor: '#faf8fc',
+                  borderRadius: '8px'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+                  className: "fw-bold mb-2",
+                  style: {
+                    color: '#6f4c9a'
+                  },
+                  children: "\uD83D\uDC64 Profile Management"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+                  className: "text-muted mb-0",
+                  style: {
+                    fontSize: '0.875rem'
+                  },
+                  children: "Update your profile information, upload a photo, and change your password securely."
+                })]
+              })
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "alert mt-4",
+            style: {
+              backgroundColor: '#ede7f3',
+              border: 'none',
+              color: '#140d1b'
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("strong", {
+              children: "\uD83D\uDCA1 Tip:"
+            }), " Use the search and filter features to quickly find specific records."]
+          })]
+        }), activeTab === 'faq' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
+            className: "fw-bold mb-4",
+            style: {
+              color: '#140d1b'
+            },
+            children: "Frequently Asked Questions"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+            className: "accordion",
+            id: "faqAccordion",
+            children: faqs.map(function (faq, index) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "mb-3",
+                style: {
+                  border: '1px solid #dacfe7',
+                  borderRadius: '8px',
+                  overflow: 'hidden'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+                  className: "accordion-header",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                    className: "accordion-button collapsed",
+                    type: "button",
+                    "data-bs-toggle": "collapse",
+                    "data-bs-target": "#collapse".concat(index),
+                    style: {
+                      backgroundColor: '#faf8fc',
+                      color: '#140d1b',
+                      fontWeight: '600',
+                      fontSize: '0.875rem'
+                    },
+                    children: faq.question
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                  id: "collapse".concat(index),
+                  className: "accordion-collapse collapse",
+                  "data-bs-parent": "#faqAccordion",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                    className: "accordion-body",
+                    style: {
+                      backgroundColor: 'white',
+                      color: '#6b7280',
+                      fontSize: '0.875rem'
+                    },
+                    children: faq.answer
+                  })
+                })]
+              }, index);
+            })
+          })]
+        }), activeTab === 'contact' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h5", {
+            className: "fw-bold mb-4",
+            style: {
+              color: '#140d1b'
+            },
+            children: "Contact Support"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "row",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "col-md-6",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "p-4",
+                style: {
+                  backgroundColor: '#faf8fc',
+                  borderRadius: '8px'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+                  className: "fw-bold mb-3",
+                  style: {
+                    color: '#140d1b'
+                  },
+                  children: "Get in Touch"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                  className: "mb-3",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "d-flex align-items-center mb-2",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                      style: {
+                        fontSize: '1.2rem',
+                        marginRight: '10px'
+                      },
+                      children: "\uD83D\uDCE7"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+                        className: "text-muted d-block",
+                        style: {
+                          fontSize: '0.75rem'
+                        },
+                        children: "Email"
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                        style: {
+                          fontSize: '0.875rem',
+                          color: '#140d1b'
+                        },
+                        children: "support@campusconnect.com"
+                      })]
+                    })]
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                  className: "mb-3",
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "d-flex align-items-center mb-2",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                      style: {
+                        fontSize: '1.2rem',
+                        marginRight: '10px'
+                      },
+                      children: "\uD83D\uDCF1"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+                        className: "text-muted d-block",
+                        style: {
+                          fontSize: '0.75rem'
+                        },
+                        children: "Phone"
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                        style: {
+                          fontSize: '0.875rem',
+                          color: '#140d1b'
+                        },
+                        children: "+63 XXX XXX XXXX"
+                      })]
+                    })]
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "d-flex align-items-center",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                      style: {
+                        fontSize: '1.2rem',
+                        marginRight: '10px'
+                      },
+                      children: "\uD83D\uDD50"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+                        className: "text-muted d-block",
+                        style: {
+                          fontSize: '0.75rem'
+                        },
+                        children: "Support Hours"
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                        style: {
+                          fontSize: '0.875rem',
+                          color: '#140d1b'
+                        },
+                        children: "Mon-Fri, 9:00 AM - 5:00 PM"
+                      })]
+                    })]
+                  })
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "col-md-6",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                className: "p-4",
+                style: {
+                  backgroundColor: '#faf8fc',
+                  borderRadius: '8px'
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h6", {
+                  className: "fw-bold mb-3",
+                  style: {
+                    color: '#140d1b'
+                  },
+                  children: "Send a Message"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("form", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "mb-3",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+                      className: "form-label",
+                      style: {
+                        fontSize: '0.875rem',
+                        fontWeight: '500'
+                      },
+                      children: "Subject"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+                      type: "text",
+                      className: "form-control",
+                      style: {
+                        padding: '0.75rem',
+                        fontSize: '0.875rem'
+                      }
+                    })]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "mb-3",
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("label", {
+                      className: "form-label",
+                      style: {
+                        fontSize: '0.875rem',
+                        fontWeight: '500'
+                      },
+                      children: "Message"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("textarea", {
+                      className: "form-control",
+                      rows: "4",
+                      style: {
+                        padding: '0.75rem',
+                        fontSize: '0.875rem'
+                      }
+                    })]
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                    type: "submit",
+                    className: "btn",
+                    style: {
+                      backgroundColor: '#6f4c9a',
+                      color: 'white',
+                      padding: '0.5rem 1.5rem',
+                      borderRadius: '8px',
+                      fontWeight: '500'
+                    },
+                    children: "Send Message"
+                  })]
+                })]
+              })
+            })]
+          })]
+        })]
+      })]
     })]
   });
 }
@@ -70855,7 +71247,7 @@ function StudentsListFigma() {
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
     className: "container-fluid",
     style: {
-      backgroundColor: '#f8f9fa',
+      backgroundColor: '#faf8fc',
       minHeight: '100vh',
       padding: '2rem'
     },
@@ -70865,25 +71257,24 @@ function StudentsListFigma() {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h1", {
           className: "h3 fw-bold mb-1",
           style: {
-            color: '#1a1a1a'
+            color: '#140d1b'
           },
           children: "Students"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
           className: "text-muted mb-0",
           style: {
-            fontSize: '0.9rem'
+            fontSize: '0.875rem'
           },
           children: "Manage student records and information"
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
         className: "btn btn-primary d-flex align-items-center gap-2",
         style: {
-          backgroundColor: '#6366f1',
+          backgroundColor: '#6f4c9a',
           border: 'none',
-          padding: '0.625rem 1.25rem',
+          padding: '0.5rem 1.5rem',
           borderRadius: '8px',
-          fontWeight: '500',
-          boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
+          fontWeight: '500'
         },
         onClick: function onClick() {
           return handleOpenModal();
@@ -70900,10 +71291,9 @@ function StudentsListFigma() {
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
       className: "card mb-4",
       style: {
-        border: '1px solid #e5e7eb',
+        border: '1px solid #dacfe7',
         borderRadius: '12px',
-        backgroundColor: 'white',
-        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
+        backgroundColor: 'white'
       },
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
         className: "card-body",
@@ -70915,10 +71305,10 @@ function StudentsListFigma() {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
             className: "col-md-4",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              className: "form-label fw-semibold mb-2",
+              className: "form-label fw-bold mb-2",
               style: {
                 fontSize: '0.875rem',
-                color: '#374151'
+                color: '#140d1b'
               },
               children: "Search"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
@@ -70930,19 +71320,19 @@ function StudentsListFigma() {
                 return setSearchTerm(e.target.value);
               },
               style: {
-                border: '1px solid #d1d5db',
+                border: '1px solid #dacfe7',
                 borderRadius: '8px',
-                padding: '0.625rem 0.875rem',
+                padding: '0.75rem',
                 fontSize: '0.875rem'
               }
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
             className: "col-md-4",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              className: "form-label fw-semibold mb-2",
+              className: "form-label fw-bold mb-2",
               style: {
                 fontSize: '0.875rem',
-                color: '#374151'
+                color: '#140d1b'
               },
               children: "Filter by Department"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
@@ -70952,9 +71342,9 @@ function StudentsListFigma() {
                 return setFilterDepartment(e.target.value);
               },
               style: {
-                border: '1px solid #d1d5db',
+                border: '1px solid #dacfe7',
                 borderRadius: '8px',
-                padding: '0.625rem 0.875rem',
+                padding: '0.75rem',
                 fontSize: '0.875rem'
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
@@ -70970,10 +71360,10 @@ function StudentsListFigma() {
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
             className: "col-md-4",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
-              className: "form-label fw-semibold mb-2",
+              className: "form-label fw-bold mb-2",
               style: {
                 fontSize: '0.875rem',
-                color: '#374151'
+                color: '#140d1b'
               },
               children: "Filter by Year Level"
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
@@ -70983,9 +71373,9 @@ function StudentsListFigma() {
                 return setFilterYearLevel(e.target.value);
               },
               style: {
-                border: '1px solid #d1d5db',
+                border: '1px solid #dacfe7',
                 borderRadius: '8px',
-                padding: '0.625rem 0.875rem',
+                padding: '0.75rem',
                 fontSize: '0.875rem'
               },
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
