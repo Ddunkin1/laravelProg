@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Department;
+use App\Traits\LogsActivity;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DepartmentController extends Controller
 {
+    use LogsActivity;
     /**
      * Display a listing of departments.
      */
@@ -36,6 +39,16 @@ class DepartmentController extends Controller
         ]);
 
         $department = Department::create($validated);
+        
+        // Log the creation
+        $this->logActivity(
+            'Department Created',
+            "Created department: {$department->department_name} (Code: {$department->code})",
+            '🏛️',
+            '#4f46e5',
+            Auth::id()
+        );
+        
         return response()->json($department, 201);
     }
 
@@ -45,6 +58,7 @@ class DepartmentController extends Controller
     public function update(Request $request, $id)
     {
         $department = Department::findOrFail($id);
+        $originalData = $department->getOriginal();
 
         $validated = $request->validate([
             'department_name' => 'sometimes|required|string|max:150|unique:departments,department_name,' . $id,
@@ -52,6 +66,25 @@ class DepartmentController extends Controller
         ]);
 
         $department->update($validated);
+        
+        // Log the update
+        $changes = [];
+        foreach ($validated as $key => $value) {
+            if (isset($originalData[$key]) && $originalData[$key] != $value) {
+                $changes[] = "$key: '{$originalData[$key]}' → '$value'";
+            }
+        }
+        
+        if (!empty($changes)) {
+            $this->logActivity(
+                'Department Updated',
+                "Updated department: {$department->department_name} (Code: {$department->code}). Changes: " . implode(', ', $changes),
+                '✏️',
+                '#3b82f6',
+                Auth::id()
+            );
+        }
+        
         return response()->json($department, 200);
     }
 
@@ -69,7 +102,18 @@ class DepartmentController extends Controller
             ], 422);
         }
 
+        $departmentData = $department->toArray();
         $department->delete();
+        
+        // Log the deletion
+        $this->logActivity(
+            'Department Deleted',
+            "Deleted department: {$departmentData['department_name']} (Code: {$departmentData['code']})",
+            '🗑️',
+            '#ef4444',
+            Auth::id()
+        );
+        
         return response()->json(['message' => 'Department deleted successfully'], 200);
     }
 }

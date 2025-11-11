@@ -110,13 +110,36 @@ class UserController extends Controller
     /**
      * Get user activity log
      */
+    /**
+     * Get authenticated user's activity log
+     */
     public function getActivityLog()
     {
         $user = Auth::user();
         $activities = ActivityLog::where('user_id', $user->id)
+            ->with('user')
             ->orderBy('created_at', 'desc')
-            ->limit(20)
+            ->limit(50)
             ->get();
+
+        return response()->json($activities);
+    }
+
+    /**
+     * Get all activity logs (admin only)
+     */
+    public function getAllActivityLogs()
+    {
+        $user = Auth::user();
+        
+        // Check if user is admin (you may need to adjust this based on your auth setup)
+        if (!$user->is_admin) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $activities = ActivityLog::with('user')
+            ->orderBy('created_at', 'desc')
+            ->paginate(50);
 
         return response()->json($activities);
     }

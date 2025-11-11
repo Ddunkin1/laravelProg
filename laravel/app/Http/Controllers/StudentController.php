@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Traits\LogsActivity;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class StudentController extends Controller
 {
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      *
@@ -67,6 +70,15 @@ class StudentController extends Controller
         $student = Student::create($validated);
         $student->load(['department', 'course']);
         
+        // Log the creation
+        $this->logActivity(
+            'Student Created',
+            "Created student: {$student->first_name} {$student->last_name} (ID: {$student->student_id})",
+            '👨‍🎓',
+            '#4f46e5',
+            Auth::id()
+        );
+        
         return response()->json($student, 201);
     }
 
@@ -92,6 +104,7 @@ class StudentController extends Controller
     public function update(Request $request, $id)
     {
         $student = Student::findOrFail($id);
+        $originalData = $student->getOriginal();
         
         $validated = $request->validate([
             'student_id' => 'sometimes|required|string|max:30|unique:students,student_id,' . $id,
@@ -115,6 +128,24 @@ class StudentController extends Controller
         $student->update($validated);
         $student->load(['department', 'course']);
         
+        // Log the update
+        $changes = [];
+        foreach ($validated as $key => $value) {
+            if (isset($originalData[$key]) && $originalData[$key] != $value) {
+                $changes[] = "$key: '{$originalData[$key]}' → '$value'";
+            }
+        }
+        
+        if (!empty($changes)) {
+            $this->logActivity(
+                'Student Updated',
+                "Updated student: {$student->first_name} {$student->last_name} (ID: {$student->student_id}). Changes: " . implode(', ', $changes),
+                '✏️',
+                '#3b82f6',
+                Auth::id()
+            );
+        }
+        
         return response()->json($student, 200);
     }
 
@@ -127,8 +158,19 @@ class StudentController extends Controller
     public function destroy($id)
     {
         $student = Student::findOrFail($id);
-        $student->delete(); // Soft delete
-        return response()->json(['message' => 'Student archived successfully'], 200);
+        $studentData = $student->toArray();
+        $student->delete();
+        
+        // Log the deletion
+        $this->logActivity(
+            'Student Deleted',
+            "Deleted student: {$studentData['first_name']} {$studentData['last_name']} (ID: {$studentData['student_id']})",
+            '🗑️',
+            '#ef4444',
+            Auth::id()
+        );
+        
+        return response()->json(['message' => 'Student deleted successfully'], 200);
     }
 
     /**
@@ -154,8 +196,18 @@ class StudentController extends Controller
      */
     public function restore($id)
     {
-        $student = Student::onlyTrashed()->findOrFail($id);
+        $student = Student::withTrashed()->findOrFail($id);
         $student->restore();
+        
+        // Log the restoration
+        $this->logActivity(
+            'Student Restored',
+            "Restored student: {$student->first_name} {$student->last_name} (ID: {$student->student_id})",
+            '♻️',
+            '#10b981',
+            Auth::id()
+        );
+        
         return response()->json(['message' => 'Student restored successfully', 'student' => $student], 200);
     }
 
@@ -167,8 +219,19 @@ class StudentController extends Controller
      */
     public function forceDelete($id)
     {
-        $student = Student::onlyTrashed()->findOrFail($id);
+        $student = Student::withTrashed()->findOrFail($id);
+        $studentData = $student->toArray();
         $student->forceDelete();
+        
+        // Log the permanent deletion
+        $this->logActivity(
+            'Student Permanently Deleted',
+            "Permanently deleted student: {$studentData['first_name']} {$studentData['last_name']} (ID: {$studentData['student_id']})",
+            '💥',
+            '#b91c1c',
+            Auth::id()
+        );
+        
         return response()->json(['message' => 'Student permanently deleted'], 200);
     }
 

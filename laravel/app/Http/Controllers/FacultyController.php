@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Faculty;
+use App\Traits\LogsActivity;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FacultyController extends Controller
 {
+    use LogsActivity;
     /**
      * Display a listing of the resource.
      *
@@ -67,6 +70,15 @@ class FacultyController extends Controller
         $faculty = Faculty::create($validated);
         $faculty->load('department');
         
+        // Log the creation
+        $this->logActivity(
+            'Faculty Created',
+            "Created faculty: {$faculty->first_name} {$faculty->last_name} (ID: {$faculty->faculty_id})",
+            '👨‍🏫',
+            '#4f46e5',
+            Auth::id()
+        );
+        
         return response()->json($faculty, 201);
     }
 
@@ -92,6 +104,7 @@ class FacultyController extends Controller
     public function update(Request $request, $id)
     {
         $faculty = Faculty::findOrFail($id);
+        $originalData = $faculty->getOriginal();
         
         $validated = $request->validate([
             'faculty_id' => 'sometimes|required|string|max:30|unique:faculty,faculty_id,' . $id,
@@ -115,6 +128,24 @@ class FacultyController extends Controller
         $faculty->update($validated);
         $faculty->load('department');
         
+        // Log the update
+        $changes = [];
+        foreach ($validated as $key => $value) {
+            if (isset($originalData[$key]) && $originalData[$key] != $value) {
+                $changes[] = "$key: '{$originalData[$key]}' → '$value'";
+            }
+        }
+        
+        if (!empty($changes)) {
+            $this->logActivity(
+                'Faculty Updated',
+                "Updated faculty: {$faculty->first_name} {$faculty->last_name} (ID: {$faculty->faculty_id}). Changes: " . implode(', ', $changes),
+                '✏️',
+                '#3b82f6',
+                Auth::id()
+            );
+        }
+        
         return response()->json($faculty, 200);
     }
 
@@ -127,8 +158,19 @@ class FacultyController extends Controller
     public function destroy($id)
     {
         $faculty = Faculty::findOrFail($id);
-        $faculty->delete(); // Soft delete
-        return response()->json(['message' => 'Faculty archived successfully'], 200);
+        $facultyData = $faculty->toArray();
+        $faculty->delete();
+        
+        // Log the deletion
+        $this->logActivity(
+            'Faculty Deleted',
+            "Deleted faculty: {$facultyData['first_name']} {$facultyData['last_name']} (ID: {$facultyData['faculty_id']})",
+            '🗑️',
+            '#ef4444',
+            Auth::id()
+        );
+        
+        return response()->json(['message' => 'Faculty member deleted successfully'], 200);
     }
 
     /**
@@ -154,9 +196,19 @@ class FacultyController extends Controller
      */
     public function restore($id)
     {
-        $faculty = Faculty::onlyTrashed()->findOrFail($id);
+        $faculty = Faculty::withTrashed()->findOrFail($id);
         $faculty->restore();
-        return response()->json(['message' => 'Faculty restored successfully', 'faculty' => $faculty], 200);
+        
+        // Log the restoration
+        $this->logActivity(
+            'Faculty Restored',
+            "Restored faculty: {$faculty->first_name} {$faculty->last_name} (ID: {$faculty->faculty_id})",
+            '♻️',
+            '#10b981',
+            Auth::id()
+        );
+        
+        return response()->json(['message' => 'Faculty member restored successfully', 'faculty' => $faculty], 200);
     }
 
     /**
@@ -167,9 +219,20 @@ class FacultyController extends Controller
      */
     public function forceDelete($id)
     {
-        $faculty = Faculty::onlyTrashed()->findOrFail($id);
+        $faculty = Faculty::withTrashed()->findOrFail($id);
+        $facultyData = $faculty->toArray();
         $faculty->forceDelete();
-        return response()->json(['message' => 'Faculty permanently deleted'], 200);
+        
+        // Log the permanent deletion
+        $this->logActivity(
+            'Faculty Permanently Deleted',
+            "Permanently deleted faculty: {$facultyData['first_name']} {$facultyData['last_name']} (ID: {$facultyData['faculty_id']})",
+            '💥',
+            '#b91c1c',
+            Auth::id()
+        );
+        
+        return response()->json(['message' => 'Faculty member permanently deleted'], 200);
     }
 
     /**

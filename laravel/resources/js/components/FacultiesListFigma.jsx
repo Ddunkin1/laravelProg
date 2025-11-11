@@ -370,7 +370,9 @@ function FacultiesListFigma() {
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.05em',
                                     borderBottom: '2px solid #e5e7eb',
-                                    textAlign: 'right'
+                                    textAlign: 'right',
+                                    width: '220px',
+                                    minWidth: '220px'
                                 }}>Actions</th>
                             </tr>
                         </thead>
@@ -451,39 +453,50 @@ function FacultiesListFigma() {
                                                 {faculty.status}
                                             </span>
                                         </td>
-                                        <td style={{ padding: '1rem 1.5rem', textAlign: 'right' }}>
-                                            <button 
-                                                className="btn btn-sm me-2"
-                                                onClick={() => handleOpenModal(faculty)}
-                                                style={{
-                                                    backgroundColor: '#3b82f6',
-                                                    color: 'white',
-                                                    border: 'none',
-                                                    padding: '0.5rem 1rem',
-                                                    fontSize: '0.8125rem',
-                                                    fontWeight: '500',
-                                                    borderRadius: '6px',
-                                                    minWidth: '75px'
-                                                }}
-                                            >
-                                                View
-                                            </button>
-                                            <button 
-                                                onClick={() => handleDelete(faculty.id)}
-                                                className="btn btn-sm"
-                                                style={{
-                                                    backgroundColor: '#ef4444',
-                                                    color: 'white',
-                                                    border: 'none',
-                                                    padding: '0.5rem 1rem',
-                                                    fontSize: '0.8125rem',
-                                                    fontWeight: '500',
-                                                    borderRadius: '6px',
-                                                    minWidth: '75px'
-                                                }}
-                                            >
-                                                Archive
-                                            </button>
+                                        <td style={{ 
+                                            padding: '0.75rem 1.5rem',
+                                            width: '220px',
+                                            minWidth: '220px',
+                                            textAlign: 'right'
+                                        }}>
+                                            <div style={{ 
+                                                display: 'inline-flex', 
+                                                gap: '0.5rem',
+                                                marginLeft: 'auto',
+                                                width: 'auto'
+                                            }}>
+                                                <span 
+                                                    onClick={() => handleOpenModal(faculty)}
+                                                    style={{
+                                                        color: '#6b7280',
+                                                        fontSize: '0.875rem',
+                                                        padding: '0.25rem 0.5rem',
+                                                        cursor: 'pointer',
+                                                        transition: 'color 0.2s',
+                                                        ':hover': {
+                                                            color: '#4b5563'
+                                                        }
+                                                    }}
+                                                >
+                                                    View
+                                                </span>
+                                                <span style={{ color: '#e5e7eb' }}>|</span>
+                                                <span 
+                                                    onClick={() => handleDelete(faculty.id)}
+                                                    style={{
+                                                        color: '#6b7280',
+                                                        fontSize: '0.875rem',
+                                                        padding: '0.25rem 0.5rem',
+                                                        cursor: 'pointer',
+                                                        transition: 'color 0.2s',
+                                                        ':hover': {
+                                                            color: '#4b5563'
+                                                        }
+                                                    }}
+                                                >
+                                                    Archive
+                                                </span>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))
