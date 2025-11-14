@@ -34,70 +34,28 @@ function Sidebar() {
     ];
 
     return (
-        <div className="d-flex flex-column" style={{ 
-            width: '280px', 
-            height: '100vh', 
-            backgroundColor: 'white', 
-            borderRight: '1px solid #e5e7eb',
-            position: 'fixed',
-            left: 0,
-            top: 0,
-            zIndex: 1000,
-            overflowY: 'auto'
-        }}>
+        <div className="sidebar d-flex flex-column">
             {/* Logo/Brand */}
-            <div style={{ padding: '1.5rem 1.5rem 1rem' }}>
-                <h1 className="h5 fw-bold mb-0" style={{ color: '#111827', letterSpacing: '-0.025em' }}>
+            <div className="sidebar-brand">
+                <h1 className="h5 fw-bold mb-0 sidebar-title">
                     CampusConnect
                 </h1>
             </div>
 
             {/* Navigation */}
-            <nav className="flex-grow-1" style={{ padding: '0.5rem 1rem' }}>
+            <nav className="flex-grow-1 sidebar-nav">
                 {menuItems.map((item) => {
                     const isActive = location.pathname === item.path;
                     return (
                         <Link
                             key={item.path}
                             to={item.path}
-                            className="d-flex align-items-center text-decoration-none"
-                            style={{
-                                backgroundColor: isActive ? '#f3f4f6' : 'transparent',
-                                borderRadius: '8px',
-                                color: isActive ? '#111827' : '#6b7280',
-                                padding: '0.75rem 1rem',
-                                marginBottom: '0.25rem',
-                                fontWeight: isActive ? '600' : '500',
-                                fontSize: '0.9375rem',
-                                transition: 'all 0.15s ease',
-                                position: 'relative'
-                            }}
-                            onMouseEnter={(e) => {
-                                if (!isActive) {
-                                    e.currentTarget.style.backgroundColor = '#f9fafb';
-                                    e.currentTarget.style.color = '#374151';
-                                }
-                            }}
-                            onMouseLeave={(e) => {
-                                if (!isActive) {
-                                    e.currentTarget.style.backgroundColor = 'transparent';
-                                    e.currentTarget.style.color = '#6b7280';
-                                }
-                            }}
+                            className={`d-flex align-items-center text-decoration-none sidebar-link ${isActive ? 'sidebar-link-active' : ''}`}
                         >
                             {isActive && (
-                                <div style={{
-                                    position: 'absolute',
-                                    left: 0,
-                                    top: '50%',
-                                    transform: 'translateY(-50%)',
-                                    width: '3px',
-                                    height: '60%',
-                                    backgroundColor: '#6366f1',
-                                    borderRadius: '0 2px 2px 0'
-                                }} />
+                                <div className="sidebar-link-active-indicator" />
                             )}
-                            <span className="me-3" style={{ display: 'flex', alignItems: 'center' }}>
+                            <span className="me-3 d-flex align-items-center">
                                 {getIcon(item.icon)}
                             </span>
                             {item.label}
@@ -107,28 +65,10 @@ function Sidebar() {
             </nav>
 
             {/* Logout Button */}
-            <div style={{ padding: '1rem', borderTop: '1px solid #e5e7eb' }}>
+            <div className="sidebar-logout-container">
                 <button 
                     onClick={handleLogout}
-                    className="btn w-100 d-flex align-items-center justify-content-center gap-2"
-                    style={{ 
-                        backgroundColor: '#f9fafb',
-                        color: '#374151',
-                        border: '1px solid #e5e7eb',
-                        borderRadius: '8px',
-                        padding: '0.625rem 1rem',
-                        fontWeight: '500',
-                        fontSize: '0.9375rem',
-                        transition: 'all 0.15s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = '#f3f4f6';
-                        e.currentTarget.style.borderColor = '#d1d5db';
-                    }}
-                    onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = '#f9fafb';
-                        e.currentTarget.style.borderColor = '#e5e7eb';
-                    }}
+                    className="btn w-100 d-flex align-items-center justify-content-center gap-2 sidebar-logout"
                 >
                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
                         <path d="M112,216a8,8,0,0,1-8,8H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h56a8,8,0,0,1,0,16H48V208h56A8,8,0,0,1,112,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L196.69,120H104a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,221.66,122.34Z"></path>

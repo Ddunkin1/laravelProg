@@ -217,7 +217,7 @@ function MyProfile() {
 
     if (loading) {
         return (
-            <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
+            <div className="d-flex justify-content-center align-items-center loading-container">
                 <div className="spinner-border text-primary" role="status">
                     <span className="visually-hidden">Loading...</span>
                 </div>
@@ -226,35 +226,20 @@ function MyProfile() {
     }
 
     return (
-        <div className="container-fluid" style={{ backgroundColor: '#faf8fc', minHeight: '100%', padding: '2rem' }}>
+        <div className="container-fluid profile-page">
             {/* Success Message */}
             {showSuccessMessage && (
-                <div className="alert alert-success" style={{
-                    position: 'fixed',
-                    top: '20px',
-                    right: '20px',
-                    zIndex: 9999,
-                    minWidth: '300px',
-                    boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-                }}>
+                <div className="alert alert-success profile-success-toast">
                     <strong>✓</strong> {successMessage}
                 </div>
             )}
 
             {/* Header */}
             <div className="d-flex justify-content-between align-items-center mb-4">
-                <h1 className="h3 fw-bold" style={{ color: '#140d1b' }}>My Profile</h1>
+                <h1 className="h3 fw-bold profile-title">My Profile</h1>
                 <button 
-                    className="btn" 
+                    className="btn profile-change-password-btn" 
                     onClick={() => setShowPasswordModal(true)}
-                    style={{
-                        backgroundColor: '#6f4c9a',
-                        color: 'white',
-                        border: 'none',
-                        padding: '0.5rem 1.5rem',
-                        borderRadius: '8px',
-                        fontWeight: '500'
-                    }}
                 >
                     🔒 Change Password
                 </button>
@@ -263,18 +248,11 @@ function MyProfile() {
             <div className="row g-4">
                 {/* Left Column - Profile Card */}
                 <div className="col-12 col-lg-4">
-                    <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
-                        <div className="card-body text-center" style={{ padding: '2rem' }}>
+                    <div className="card profile-card">
+                        <div className="card-body text-center profile-card-body-main">
                             {/* Profile Image */}
                             <div className="position-relative d-inline-block mb-3">
-                                <div style={{
-                                    width: '150px',
-                                    height: '150px',
-                                    borderRadius: '50%',
-                                    overflow: 'hidden',
-                                    border: '4px solid #6f4c9a',
-                                    margin: '0 auto'
-                                }}>
+                                <div className="profile-avatar-wrapper">
                                     {imagePreview ? (
                                         <img 
                                             src={imagePreview} 
@@ -282,38 +260,14 @@ function MyProfile() {
                                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                         />
                                     ) : (
-                                        <div style={{
-                                            width: '100%',
-                                            height: '100%',
-                                            backgroundColor: '#e5e7eb',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                            fontSize: '3rem',
-                                            color: '#9ca3af'
-                                        }}>
+                                        <div className="profile-avatar-placeholder">
                                             👤
                                         </div>
                                     )}
                                 </div>
                                 <label 
                                     htmlFor="profileImageInput" 
-                                    style={{
-                                        position: 'absolute',
-                                        bottom: '5px',
-                                        right: '5px',
-                                        backgroundColor: '#6f4c9a',
-                                        color: 'white',
-                                        width: '40px',
-                                        height: '40px',
-                                        borderRadius: '50%',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        cursor: 'pointer',
-                                        border: '3px solid white',
-                                        fontSize: '1.2rem'
-                                    }}
+                                    className="profile-avatar-edit-btn"
                                 >
                                     📷
                                 </label>
@@ -327,16 +281,9 @@ function MyProfile() {
                             </div>
 
                             {/* User Info */}
-                            <h4 className="fw-bold mb-1" style={{ color: '#140d1b' }}>{personalInfo.name}</h4>
+                            <h4 className="fw-bold mb-1 profile-title">{personalInfo.name}</h4>
                             <p className="text-muted mb-2" style={{ fontSize: '0.9rem' }}>{personalInfo.email}</p>
-                            <span style={{
-                                backgroundColor: '#f3f0f7',
-                                color: '#6f4c9a',
-                                padding: '0.25rem 1rem',
-                                borderRadius: '20px',
-                                fontSize: '0.85rem',
-                                fontWeight: '500'
-                            }}>
+                            <span className="profile-tag">
                                 {personalInfo.department}
                             </span>
 
@@ -357,28 +304,28 @@ function MyProfile() {
                     </div>
 
                     {/* Quick Info Card */}
-                    <div className="card mt-3" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card mt-3 profile-quick-card">
                         <div className="card-body">
-                            <h6 className="fw-bold mb-3" style={{ color: '#140d1b' }}>Quick Info</h6>
+                            <h6 className="fw-bold mb-3 profile-title">Quick Info</h6>
                             <div className="d-flex align-items-center mb-2">
                                 <span style={{ fontSize: '1.2rem', marginRight: '10px' }}>📧</span>
                                 <div>
-                                    <small className="text-muted d-block" style={{ fontSize: '0.75rem' }}>Email</small>
-                                    <div style={{ fontSize: '0.85rem', color: '#374151' }}>{personalInfo.email}</div>
+                                    <small className="text-muted d-block profile-quick-label">Email</small>
+                                    <div className="profile-quick-value">{personalInfo.email}</div>
                                 </div>
                             </div>
                             <div className="d-flex align-items-center mb-2">
                                 <span style={{ fontSize: '1.2rem', marginRight: '10px' }}>📱</span>
                                 <div>
-                                    <small className="text-muted d-block" style={{ fontSize: '0.75rem' }}>Phone</small>
-                                    <div style={{ fontSize: '0.85rem', color: '#374151' }}>{personalInfo.phone || 'Not set'}</div>
+                                    <small className="text-muted d-block profile-quick-label">Phone</small>
+                                    <div className="profile-quick-value">{personalInfo.phone || 'Not set'}</div>
                                 </div>
                             </div>
                             <div className="d-flex align-items-center">
                                 <span style={{ fontSize: '1.2rem', marginRight: '10px' }}>📍</span>
                                 <div>
-                                    <small className="text-muted d-block" style={{ fontSize: '0.75rem' }}>Location</small>
-                                    <div style={{ fontSize: '0.85rem', color: '#374151' }}>{personalInfo.location || 'Not set'}</div>
+                                    <small className="text-muted d-block profile-quick-label">Location</small>
+                                    <div className="profile-quick-value">{personalInfo.location || 'Not set'}</div>
                                 </div>
                             </div>
                         </div>
@@ -387,42 +334,22 @@ function MyProfile() {
 
                 {/* Right Column - Tabs */}
                 <div className="col-12 col-lg-8">
-                    <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card profile-main-card">
                         {/* Tabs Header */}
-                        <div className="card-header" style={{ 
-                            backgroundColor: 'white', 
-                            borderBottom: '1px solid #e5e7eb',
-                            borderRadius: '12px 12px 0 0'
-                        }}>
+                        <div className="card-header profile-tab-header">
                             <ul className="nav nav-tabs" style={{ border: 'none' }}>
                                 <li className="nav-item">
                                     <button 
-                                        className={`nav-link ${activeTab === 'personal' ? 'active' : ''}`}
+                                        className={`nav-link profile-tab-button ${activeTab === 'personal' ? 'profile-tab-button-active' : 'profile-tab-button-inactive'}`}
                                         onClick={() => setActiveTab('personal')}
-                                        style={{
-                                            border: 'none',
-                                            backgroundColor: 'transparent',
-                                            color: activeTab === 'personal' ? '#6f4c9a' : '#6b7280',
-                                            fontWeight: activeTab === 'personal' ? '600' : '400',
-                                            borderBottom: activeTab === 'personal' ? '2px solid #6f4c9a' : 'none',
-                                            padding: '0.75rem 1.5rem'
-                                        }}
                                     >
                                         👤 Personal Information
                                     </button>
                                 </li>
                                 <li className="nav-item">
                                     <button 
-                                        className={`nav-link ${activeTab === 'activity' ? 'active' : ''}`}
+                                        className={`nav-link profile-tab-button ${activeTab === 'activity' ? 'profile-tab-button-active' : 'profile-tab-button-inactive'}`}
                                         onClick={() => setActiveTab('activity')}
-                                        style={{
-                                            border: 'none',
-                                            backgroundColor: 'transparent',
-                                            color: activeTab === 'activity' ? '#6f4c9a' : '#6b7280',
-                                            fontWeight: activeTab === 'activity' ? '600' : '400',
-                                            borderBottom: activeTab === 'activity' ? '2px solid #6f4c9a' : 'none',
-                                            padding: '0.75rem 1.5rem'
-                                        }}
                                     >
                                         📊 Activity Log
                                     </button>
@@ -434,19 +361,18 @@ function MyProfile() {
                             {/* Personal Information Tab */}
                             {activeTab === 'personal' && (
                                 <form onSubmit={handleSavePersonalInfo}>
-                                    <h5 className="fw-bold mb-4" style={{ color: '#140d1b' }}>Edit Personal Information</h5>
+                                    <h5 className="fw-bold mb-4 profile-title">Edit Personal Information</h5>
                                     
                                     <div className="row g-3">
                                         <div className="col-md-6">
                                             <label className="form-label fw-medium" style={{ fontSize: '0.9rem' }}>Full Name *</label>
                                             <input 
                                                 type="text" 
-                                                className="form-control" 
+                                                className="form-control profile-form-control" 
                                                 name="name"
                                                 value={personalInfo.name}
                                                 onChange={handlePersonalInfoChange}
                                                 required
-                                                style={{ padding: '0.75rem' }}
                                             />
                                         </div>
                                         <div className="col-md-6">
@@ -470,7 +396,6 @@ function MyProfile() {
                                                 value={personalInfo.phone}
                                                 onChange={handlePersonalInfoChange}
                                                 placeholder="+63 XXX XXX XXXX"
-                                                style={{ padding: '0.75rem' }}
                                             />
                                         </div>
                                         <div className="col-md-6">
@@ -482,13 +407,12 @@ function MyProfile() {
                                                 value={personalInfo.location}
                                                 onChange={handlePersonalInfoChange}
                                                 placeholder="City, Country"
-                                                style={{ padding: '0.75rem' }}
                                             />
                                         </div>
                                         <div className="col-md-6">
                                             <label className="form-label fw-medium" style={{ fontSize: '0.9rem' }}>Department</label>
                                             <select 
-                                                className="form-select" 
+                                                className="form-select profile-form-control" 
                                                 name="department"
                                                 value={personalInfo.department}
                                                 onChange={handlePersonalInfoChange}
@@ -509,7 +433,6 @@ function MyProfile() {
                                                 onChange={handlePersonalInfoChange}
                                                 rows="4"
                                                 placeholder="Tell us about yourself..."
-                                                style={{ padding: '0.75rem' }}
                                             />
                                         </div>
                                     </div>
@@ -517,15 +440,7 @@ function MyProfile() {
                                     <div className="mt-4">
                                         <button 
                                             type="submit" 
-                                            className="btn"
-                                            style={{
-                                                backgroundColor: '#6f4c9a',
-                                                color: 'white',
-                                                border: 'none',
-                                                padding: '0.75rem 2rem',
-                                                borderRadius: '8px',
-                                                fontWeight: '500'
-                                            }}
+                                            className="btn profile-save-btn"
                                         >
                                             💾 Save Changes
                                         </button>
@@ -546,19 +461,11 @@ function MyProfile() {
                                             </div>
                                         ) : (
                                             activityLogs.map((activity, index) => (
-                                                <div key={index} className="d-flex mb-3" style={{ paddingBottom: '1rem', borderBottom: index < activityLogs.length - 1 ? '1px solid #e5e7eb' : 'none' }}>
-                                                    <div style={{
-                                                        width: '40px',
-                                                        height: '40px',
-                                                        borderRadius: '50%',
-                                                        backgroundColor: `${activity.color}20`,
-                                                        display: 'flex',
-                                                        alignItems: 'center',
-                                                        justifyContent: 'center',
-                                                        fontSize: '1.2rem',
-                                                        marginRight: '1rem',
-                                                        flexShrink: 0
-                                                    }}>
+                                                <div key={index} className="d-flex mb-3 profile-activity-item">
+                                                    <div
+                                                        className="profile-activity-icon"
+                                                        style={{ backgroundColor: `${activity.color}20` }}
+                                                    >
                                                         {activity.icon}
                                                     </div>
                                                     <div className="flex-grow-1">
@@ -578,10 +485,10 @@ function MyProfile() {
 
             {/* Change Password Modal */}
             {showPasswordModal && (
-                <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                <div className="modal show d-block profile-modal-overlay" tabIndex="-1">
                     <div className="modal-dialog modal-dialog-centered">
-                        <div className="modal-content" style={{ borderRadius: '12px', border: 'none' }}>
-                            <div className="modal-header" style={{ backgroundColor: '#6f4c9a', color: 'white', borderRadius: '12px 12px 0 0' }}>
+                        <div className="modal-content profile-modal-content">
+                            <div className="modal-header profile-modal-header">
                                 <h5 className="modal-title">🔒 Change Password</h5>
                                 <button type="button" className="btn-close btn-close-white" onClick={() => setShowPasswordModal(false)}></button>
                             </div>
@@ -591,12 +498,11 @@ function MyProfile() {
                                         <label className="form-label fw-medium">Current Password *</label>
                                         <input 
                                             type="password" 
-                                            className="form-control" 
+                                            className="form-control profile-password-input" 
                                             name="current_password"
                                             value={passwordData.current_password}
                                             onChange={handlePasswordChange}
                                             required
-                                            style={{ padding: '0.75rem' }}
                                         />
                                     </div>
                                     <div className="mb-3">
@@ -609,7 +515,6 @@ function MyProfile() {
                                             onChange={handlePasswordChange}
                                             required
                                             minLength="8"
-                                            style={{ padding: '0.75rem' }}
                                         />
                                         {passwordStrength.label && (
                                             <div className="mt-2">
@@ -619,19 +524,14 @@ function MyProfile() {
                                                         {passwordStrength.label}
                                                     </small>
                                                 </div>
-                                                <div style={{ 
-                                                    width: '100%', 
-                                                    height: '4px', 
-                                                    backgroundColor: '#e5e7eb',
-                                                    borderRadius: '2px',
-                                                    overflow: 'hidden'
-                                                }}>
-                                                    <div style={{
-                                                        width: `${(passwordStrength.score / 6) * 100}%`,
-                                                        height: '100%',
-                                                        backgroundColor: passwordStrength.color,
-                                                        transition: 'all 0.3s ease'
-                                                    }}></div>
+                                                <div className="profile-password-bar">
+                                                    <div
+                                                        className="profile-password-bar-inner"
+                                                        style={{
+                                                            width: `${(passwordStrength.score / 6) * 100}%`,
+                                                            backgroundColor: passwordStrength.color
+                                                        }}
+                                                    ></div>
                                                 </div>
                                             </div>
                                         )}

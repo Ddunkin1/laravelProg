@@ -65,26 +65,18 @@ function Settings() {
     ];
 
     return (
-        <div className="container-fluid" style={{ backgroundColor: '#faf8fc', minHeight: '100%', padding: '2rem' }}>
-            <h1 className="h3 fw-bold mb-4" style={{ color: '#140d1b' }}>Settings</h1>
+        <div className="container-fluid settings-page">
+            <h1 className="h3 fw-bold mb-4 settings-page-title">Settings</h1>
             
-            <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+            <div className="card settings-card">
                 {/* Tabs Navigation */}
-                <div className="card-header bg-white" style={{ borderBottom: '2px solid #ede7f3' }}>
-                    <ul className="nav nav-tabs card-header-tabs" style={{ borderBottom: 'none' }}>
+                <div className="card-header bg-white settings-card-header">
+                    <ul className="nav nav-tabs card-header-tabs settings-tabs">
                         {tabs.map(tab => (
                             <li className="nav-item" key={tab.id}>
                                 <button
                                     className={`nav-link ${activeTab === tab.id ? 'active' : ''}`}
                                     onClick={() => setActiveTab(tab.id)}
-                                    style={{
-                                        border: 'none',
-                                        backgroundColor: activeTab === tab.id ? '#6f4c9a' : 'transparent',
-                                        color: activeTab === tab.id ? 'white' : '#140d1b',
-                                        borderRadius: '8px',
-                                        marginRight: '0.5rem',
-                                        fontWeight: activeTab === tab.id ? 'bold' : 'normal'
-                                    }}
                                 >
                                     <span className="me-2">{tab.icon}</span>
                                     {tab.label}
@@ -171,13 +163,13 @@ function Settings() {
                                             
                                             <div className="row">
                                                 <div className="col-md-6 mb-3">
-                                                    <div className="p-3" style={{ backgroundColor: '#faf8fc', borderRadius: '8px' }}>
+                                                    <div className="p-3 settings-panel">
                                                         <h6 className="fw-bold">Application Name</h6>
                                                         <input type="text" className="form-control" defaultValue="CampusConnect" />
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 mb-3">
-                                                    <div className="p-3" style={{ backgroundColor: '#faf8fc', borderRadius: '8px' }}>
+                                                    <div className="p-3 settings-panel">
                                                         <h6 className="fw-bold">Time Zone</h6>
                                                         <select className="form-select">
                                                             <option>UTC+08:00 (Manila)</option>
@@ -189,7 +181,7 @@ function Settings() {
                                             
                                             <div className="row">
                                                 <div className="col-md-12 mb-3">
-                                                    <div className="p-3" style={{ backgroundColor: '#faf8fc', borderRadius: '8px' }}>
+                                                    <div className="p-3 settings-panel">
                                                         <h6 className="fw-bold">Email Notifications</h6>
                                                         <div className="form-check form-switch">
                                                             <input className="form-check-input" type="checkbox" id="emailNotif" defaultChecked />
@@ -202,7 +194,7 @@ function Settings() {
                                             </div>
                                             
                                             <div className="d-flex justify-content-end">
-                                                <button className="btn" style={{ backgroundColor: '#6f4c9a', color: 'white' }}>
+                                                <button className="btn btn-primary">
                                                     <i className="fas fa-save me-2"></i>
                                                     Save Changes
                                                 </button>
@@ -257,13 +249,13 @@ function Settings() {
                             <h5 className="fw-bold mb-4">Departments & Courses Management</h5>
                             <p className="text-muted mb-4">Manage academic departments and courses offered by the institution.</p>
                             
-                            <div className="alert" style={{ backgroundColor: '#ede7f3', border: 'none', color: '#140d1b' }}>
+                            <div className="alert settings-alert">
                                 <strong>ℹ️ Note:</strong> Department and course management features will be available soon.
                             </div>
 
                             <div className="row mt-4">
                                 <div className="col-md-6">
-                                    <div className="p-3" style={{ backgroundColor: '#faf8fc', borderRadius: '8px' }}>
+                                    <div className="p-3 settings-panel">
                                         <h6 className="fw-bold mb-3">Quick Stats</h6>
                                         <div className="d-flex justify-content-between mb-2">
                                             <span>Total Departments:</span>

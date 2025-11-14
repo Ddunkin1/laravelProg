@@ -34,23 +34,18 @@ function Login() {
     };
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: '#2c3e50' }}>
-            <div style={{ 
-                backgroundColor: '#34495e', 
-                color: 'white', 
-                padding: '1rem 2rem',
-                fontSize: '1.1rem'
-            }}>
+        <div className="login-page">
+            <div className="login-header">
                 User login
             </div>
-            <div className="d-flex align-items-center justify-content-center" style={{ minHeight: 'calc(100vh - 60px)' }}>
-                <div className="bg-white p-5 shadow" style={{ width: '500px', borderRadius: '8px' }}>
-                    <div className="d-flex align-items-center mb-4" style={{ fontSize: '0.9rem', color: '#140d1b' }}>
+            <div className="d-flex align-items-center justify-content-center login-wrapper">
+                <div className="bg-white p-5 shadow login-card">
+                    <div className="d-flex align-items-center mb-4 login-subtitle">
                         <span style={{ marginRight: '8px' }}>🏫</span>
                         <span>Student and Faculty Profile System</span>
                     </div>
                     
-                    <h2 className="text-center mb-4 fw-bold" style={{ color: '#140d1b', fontSize: '1.5rem' }}>Login</h2>
+                    <h2 className="text-center mb-4 fw-bold login-title">Login</h2>
                     
                     {error && (
                         <div className="alert alert-danger" role="alert">
@@ -64,13 +59,8 @@ function Login() {
                                 type="text"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
-                                className="form-control"
+                                className="form-control login-input"
                                 placeholder="Username"
-                                style={{ 
-                                    border: '1px solid #ddd',
-                                    padding: '10px 15px',
-                                    borderRadius: '4px'
-                                }}
                                 required
                             />
                         </div>
@@ -79,37 +69,20 @@ function Login() {
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="form-control"
+                                className="form-control login-input"
                                 placeholder="Password"
-                                style={{ 
-                                    border: '1px solid #ddd',
-                                    padding: '10px 15px',
-                                    borderRadius: '4px'
-                                }}
                                 required
                             />
                         </div>
                         <div className="d-flex align-items-center justify-content-center gap-3">
                             <button
                                 type="submit"
-                                className="btn"
+                                className="btn login-button"
                                 disabled={loading}
-                                style={{
-                                    backgroundColor: '#8b7ab8',
-                                    color: 'white',
-                                    border: 'none',
-                                    padding: '8px 40px',
-                                    borderRadius: '20px',
-                                    fontSize: '0.95rem'
-                                }}
                             >
                                 {loading ? 'Logging in...' : 'Login'}
                             </button>
-                            <a href="#" style={{ 
-                                color: '#8b7ab8', 
-                                textDecoration: 'none',
-                                fontSize: '0.9rem'
-                            }}>
+                            <a href="#" className="login-forgot">
                                 Forgot Password?
                             </a>
                         </div>

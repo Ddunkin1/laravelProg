@@ -1,0 +1,51 @@
+// Settings page styles
+
+.settings-page {
+  background-color: #faf8fc;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.settings-page-title {
+  color: #140d1b;
+}
+
+.settings-card {
+  border: 1px solid #dacfe7;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.settings-card-header {
+  border-bottom: 2px solid #ede7f3;
+}
+
+.settings-tabs .nav-link {
+  border: none;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+  font-weight: 400;
+  color: #140d1b;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.settings-tabs .nav-link.active {
+  background-color: #6f4c9a;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.settings-tabs .nav-link:not(.active):hover {
+  background-color: #f3e9ff;
+}
+
+.settings-panel {
+  background-color: #faf8fc;
+  border-radius: 8px;
+}
+
+.settings-alert {
+  background-color: #ede7f3;
+  border: none;
+  color: #140d1b;
+}

@@ -1,0 +1,24 @@
+// Global base styles
+body {
+  background-color: $body-bg;
+  font-family: $font-family-sans-serif;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: #111827;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+// Generic page wrapper for React views
+.page-container {
+  background-color: #faf8fc;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+// Loading state wrapper
+.loading-container {
+  min-height: 400px;
+}

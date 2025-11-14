@@ -6,3 +6,18 @@
 
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
+
+// Base styles
+@import 'base';
+
+// Component styles
+@import 'components/settings';
+@import 'components/login';
+@import 'components/sidebar';
+@import 'components/layout';
+@import 'components/dashboard';
+@import 'components/students';
+@import 'components/faculties';
+@import 'components/profile';
+@import 'components/help';
+@import 'components/archived';

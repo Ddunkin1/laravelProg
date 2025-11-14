@@ -201,7 +201,7 @@ function DashboardNew() {
 
     if (loading) {
         return (
-            <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
+            <div className="d-flex justify-content-center align-items-center loading-container">
                 <div className="spinner-border text-primary" role="status">
                     <span className="visually-hidden">Loading...</span>
                 </div>
@@ -210,11 +210,11 @@ function DashboardNew() {
     }
 
     return (
-        <div className="container-fluid" style={{ backgroundColor: '#faf8fc', minHeight: '100%', padding: '2rem' }}>
+        <div className="container-fluid dashboard-page">
             {/* Header */}
             <div className="d-flex justify-content-between align-items-center mb-4">
-                <h1 className="h3 fw-bold" style={{ color: '#140d1b' }}>Dashboard Overview</h1>
-                <div className="text-muted" style={{ fontSize: '0.9rem' }}>
+                <h1 className="h3 fw-bold dashboard-title">Dashboard Overview</h1>
+                <div className="text-muted dashboard-date">
                     {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                 </div>
             </div>
@@ -222,15 +222,15 @@ function DashboardNew() {
             {/* Stats Cards */}
             <div className="row g-3 mb-4">
                 <div className="col-12 col-md-6 col-lg-3">
-                    <div className="card h-100" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card h-100 stat-card">
                         <div className="card-body">
                             <div className="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <p className="text-muted mb-1" style={{ fontSize: '0.85rem' }}>Total Students</p>
-                                    <h3 className="fw-bold mb-0" style={{ color: '#6f4c9a' }}>{stats.totalStudents}</h3>
+                                    <p className="text-muted mb-1 stat-card-label">Total Students</p>
+                                    <h3 className="fw-bold mb-0 stat-card-value">{stats.totalStudents}</h3>
                                     <small className="text-success">✓ {stats.activeStudents} Active</small>
                                 </div>
-                                <div style={{ fontSize: '2rem' }}>📚</div>
+                                <div className="stat-card-icon">📚</div>
                             </div>
                         </div>
                     </div>
@@ -240,11 +240,11 @@ function DashboardNew() {
                         <div className="card-body">
                             <div className="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <p className="text-muted mb-1" style={{ fontSize: '0.85rem' }}>Total Faculty</p>
-                                    <h3 className="fw-bold mb-0" style={{ color: '#6f4c9a' }}>{stats.totalFaculties}</h3>
+                                    <p className="text-muted mb-1 stat-card-label">Total Faculty</p>
+                                    <h3 className="fw-bold mb-0 stat-card-value">{stats.totalFaculties}</h3>
                                     <small className="text-success">✓ {stats.activeFaculties} Active</small>
                                 </div>
-                                <div style={{ fontSize: '2rem' }}>👨‍🏫</div>
+                                <div className="stat-card-icon">👨‍🏫</div>
                             </div>
                         </div>
                     </div>
@@ -254,11 +254,11 @@ function DashboardNew() {
                         <div className="card-body">
                             <div className="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <p className="text-muted mb-1" style={{ fontSize: '0.85rem' }}>Departments</p>
-                                    <h3 className="fw-bold mb-0" style={{ color: '#6f4c9a' }}>{stats.totalDepartments}</h3>
+                                    <p className="text-muted mb-1 stat-card-label">Departments</p>
+                                    <h3 className="fw-bold mb-0 stat-card-value">{stats.totalDepartments}</h3>
                                     <small className="text-muted">{stats.totalCourses} Courses</small>
                                 </div>
-                                <div style={{ fontSize: '2rem' }}>🏫</div>
+                                <div className="stat-card-icon">🏫</div>
                             </div>
                         </div>
                     </div>
@@ -268,11 +268,11 @@ function DashboardNew() {
                         <div className="card-body">
                             <div className="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <p className="text-muted mb-1" style={{ fontSize: '0.85rem' }}>Archived Records</p>
-                                    <h3 className="fw-bold mb-0" style={{ color: '#6f4c9a' }}>{stats.archivedStudents + stats.archivedFaculties}</h3>
+                                    <p className="text-muted mb-1 stat-card-label">Archived Records</p>
+                                    <h3 className="fw-bold mb-0 stat-card-value">{stats.archivedStudents + stats.archivedFaculties}</h3>
                                     <small className="text-muted">{stats.archivedStudents}S / {stats.archivedFaculties}F</small>
                                 </div>
-                                <div style={{ fontSize: '2rem' }}>📦</div>
+                                <div className="stat-card-icon">📦</div>
                             </div>
                         </div>
                     </div>
@@ -282,11 +282,11 @@ function DashboardNew() {
             {/* Charts Row 1 */}
             <div className="row g-3 mb-4">
                 <div className="col-12">
-                    <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card calendar-card">
                         <div className="card-body">
                             {/* Calendar Header */}
                             <div className="d-flex justify-content-between align-items-center mb-3">
-                                <h5 className="fw-bold mb-0" style={{ color: '#140d1b' }}>{getCalendarData().monthName}</h5>
+                                <h5 className="fw-bold mb-0 dashboard-title">{getCalendarData().monthName}</h5>
                                 <div className="d-flex gap-2">
                                     <div className="d-flex align-items-center">
                                         <div style={{
@@ -312,89 +312,42 @@ function DashboardNew() {
                             </div>
                             
                             {/* Calendar Grid */}
-                            <div style={{ 
-                                display: 'grid', 
-                                gridTemplateColumns: 'repeat(7, 1fr)',
-                                gap: '1px',
-                                backgroundColor: '#e5e7eb',
-                                border: '1px solid #e5e7eb'
-                            }}>
+                            <div className="dashboard-calendar-grid">
                                 {/* Day Headers */}
                                 {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                                    <div key={day} style={{
-                                        backgroundColor: '#f9fafb',
-                                        padding: '0.75rem',
-                                        textAlign: 'center',
-                                        fontWeight: '600',
-                                        fontSize: '0.75rem',
-                                        color: '#6b7280',
-                                        textTransform: 'uppercase'
-                                    }}>
+                                    <div key={day} className="calendar-day-header">
                                         {day}
                                     </div>
                                 ))}
                                 
                                 {/* Calendar Days */}
                                 {getCalendarData().days.map((dayData, index) => (
-                                    <div key={index} style={{
-                                        backgroundColor: 'white',
-                                        minHeight: '100px',
-                                        padding: '0.5rem',
-                                        position: 'relative'
-                                    }}>
+                                    <div key={index} className="calendar-day-cell">
                                         {dayData ? (
                                             <>
-                                                <div style={{
-                                                    fontSize: '0.875rem',
-                                                    fontWeight: dayData.isToday ? '700' : '500',
-                                                    color: dayData.isToday ? '#6f4c9a' : '#374151',
-                                                    marginBottom: '0.5rem'
-                                                }}>
+                                                <div
+                                                    className={`calendar-day-number ${dayData.isToday ? 'calendar-day-number-today' : 'calendar-day-number-normal'}`}
+                                                >
                                                     {dayData.day}
                                                 </div>
                                                 
                                                 {/* Student Events */}
                                                 {dayData.studentsAdded > 0 && (
-                                                    <div style={{
-                                                        backgroundColor: '#d1fae5',
-                                                        border: '1px solid #10b981',
-                                                        borderRadius: '4px',
-                                                        padding: '4px 6px',
-                                                        marginBottom: '4px',
-                                                        fontSize: '0.7rem',
-                                                        color: '#065f46',
-                                                        fontWeight: '500'
-                                                    }}>
+                                                    <div className="calendar-badge-students">
                                                         {dayData.studentsAdded} Student{dayData.studentsAdded > 1 ? 's' : ''}
                                                     </div>
                                                 )}
                                                 
                                                 {/* Faculty Events */}
                                                 {dayData.facultiesAdded > 0 && (
-                                                    <div style={{
-                                                        backgroundColor: '#ede9fe',
-                                                        border: '1px solid #8b7ab8',
-                                                        borderRadius: '4px',
-                                                        padding: '4px 6px',
-                                                        fontSize: '0.7rem',
-                                                        color: '#5b21b6',
-                                                        fontWeight: '500'
-                                                    }}>
+                                                    <div className="calendar-badge-faculties">
                                                         {dayData.facultiesAdded} Facult{dayData.facultiesAdded > 1 ? 'ies' : 'y'}
                                                     </div>
                                                 )}
                                                 
                                                 {/* Today Indicator */}
                                                 {dayData.isToday && (
-                                                    <div style={{
-                                                        position: 'absolute',
-                                                        top: '0.5rem',
-                                                        right: '0.5rem',
-                                                        width: '6px',
-                                                        height: '6px',
-                                                        backgroundColor: '#6f4c9a',
-                                                        borderRadius: '50%'
-                                                    }}></div>
+                                                    <div className="calendar-today-indicator"></div>
                                                 )}
                                             </>
                                         ) : null}
@@ -409,20 +362,20 @@ function DashboardNew() {
             {/* Charts Row 2 */}
             <div className="row g-3 mb-4">
                 <div className="col-12 col-lg-4">
-                    <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card chart-card">
                         <div className="card-body">
-                            <h5 className="fw-bold mb-3" style={{ color: '#140d1b' }}>📊 Status Overview</h5>
-                            <div style={{ height: '300px' }}>
+                            <h5 className="fw-bold mb-3 dashboard-title">📊 Status Overview</h5>
+                            <div className="chart-container">
                                 <Doughnut data={getStatusDistribution()} options={doughnutOptions} />
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="col-12 col-lg-8">
-                    <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card chart-card">
                         <div className="card-body">
-                            <h5 className="fw-bold mb-3" style={{ color: '#140d1b' }}>🎓 Students by Department</h5>
-                            <div style={{ height: '300px' }}>
+                            <h5 className="fw-bold mb-3 dashboard-title">🎓 Students by Department</h5>
+                            <div className="chart-container">
                                 <Bar data={getDepartmentDistribution()} options={chartOptions} />
                             </div>
                         </div>
@@ -433,9 +386,9 @@ function DashboardNew() {
             {/* Recent Activity */}
             <div className="row g-3">
                 <div className="col-12">
-                    <div className="card" style={{ border: '1px solid #dacfe7', borderRadius: '12px', backgroundColor: 'white' }}>
+                    <div className="card system-card">
                         <div className="card-body">
-                            <h5 className="fw-bold mb-3" style={{ color: '#140d1b' }}>🔔 System Overview</h5>
+                            <h5 className="fw-bold mb-3 dashboard-title">🔔 System Overview</h5>
                             <div className="row g-3">
                                 <div className="col-md-4">
                                     <div className="d-flex align-items-center p-2">

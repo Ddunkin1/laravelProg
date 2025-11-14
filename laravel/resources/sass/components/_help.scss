@@ -1,0 +1,81 @@
+.help-page {
+  background-color: #faf8fc;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.help-title {
+  color: #140d1b;
+}
+
+.help-card {
+  border: 1px solid #dacfe7;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.help-card-header {
+  background-color: #ffffff;
+  border-bottom: 2px solid #ede7f3;
+}
+
+.help-tabs .nav-link {
+  border: none;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+  font-weight: 400;
+  padding: 0.5rem 1rem;
+}
+
+.help-tabs .nav-link.active {
+  background-color: #6f4c9a;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.help-tabs .nav-link:not(.active) {
+  color: #140d1b;
+}
+
+.help-section-card {
+  background-color: #faf8fc;
+  border-radius: 8px;
+}
+
+.help-section-title {
+  color: #6f4c9a;
+}
+
+.help-tip {
+  background-color: #ede7f3;
+  border: none;
+  color: #140d1b;
+}
+
+.help-contact-card {
+  background-color: #faf8fc;
+  border-radius: 8px;
+}
+
+.help-contact-label {
+  font-size: 0.75rem;
+}
+
+.help-contact-value {
+  font-size: 0.875rem;
+  color: #140d1b;
+}
+
+.help-message-input,
+.help-message-textarea {
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.help-send-btn {
+  background-color: #6f4c9a;
+  color: #ffffff;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+}

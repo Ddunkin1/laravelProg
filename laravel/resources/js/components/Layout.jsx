@@ -4,13 +4,9 @@ import Sidebar from './Sidebar';
 
 function Layout() {
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
+        <div className="app-layout">
             <Sidebar />
-            <main style={{ 
-                marginLeft: '280px',
-                minHeight: '100vh',
-                backgroundColor: '#f8f9fa'
-            }}>
+            <main className="app-main">
                 <Outlet />
             </main>
         </div>

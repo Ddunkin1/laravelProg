@@ -166,68 +166,45 @@ function FacultiesListFigma() {
         }
     };
 
-    if (loading) return <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading...</span></div></div>;
+    if (loading) return <div className="d-flex justify-content-center align-items-center loading-container"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading...</span></div></div>;
 
     return (
-        <div className="container-fluid" style={{ backgroundColor: '#faf8fc', minHeight: '100vh', padding: '2rem' }}>
+        <div className="container-fluid faculties-page">
             {/* Page Header */}
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h1 className="h3 fw-bold mb-1" style={{ color: '#140d1b' }}>Faculties</h1>
-                    <p className="text-muted mb-0" style={{ fontSize: '0.875rem' }}>Manage faculty records and information</p>
+                    <h1 className="h3 fw-bold mb-1 faculties-header-title">Faculties</h1>
+                    <p className="text-muted mb-0 faculties-header-subtitle">Manage faculty records and information</p>
                 </div>
                 <button 
-                    className="btn btn-primary d-flex align-items-center gap-2" 
-                    style={{ 
-                        backgroundColor: '#6f4c9a', 
-                        border: 'none',
-                        padding: '0.5rem 1.5rem',
-                        borderRadius: '8px',
-                        fontWeight: '500'
-                    }}
+                    className="btn btn-primary d-flex align-items-center gap-2 faculties-primary-btn" 
                     onClick={() => handleOpenModal()}
                 >
-                    <span style={{ fontSize: '1.1rem' }}>+</span>
+                    <span className="faculties-primary-btn-icon">+</span>
                     <span>Add Faculty</span>
                 </button>
             </div>
 
             {/* Filters Card */}
-            <div className="card mb-4" style={{ 
-                border: '1px solid #dacfe7', 
-                borderRadius: '12px', 
-                backgroundColor: 'white'
-            }}>
-                <div className="card-body" style={{ padding: '1.5rem' }}>
+            <div className="card mb-4 faculties-filter-card">
+                <div className="card-body faculties-filter-body">
                     <div className="row g-3">
                         <div className="col-md-6">
                             <label className="form-label fw-bold mb-2" style={{ fontSize: '0.875rem', color: '#140d1b' }}>Search</label>
                             <input 
                                 type="text" 
-                                className="form-control" 
+                                className="form-control faculties-filter-input" 
                                 placeholder="Search by name, ID, or email..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                style={{
-                                    border: '1px solid #dacfe7',
-                                    borderRadius: '8px',
-                                    padding: '0.75rem',
-                                    fontSize: '0.875rem'
-                                }}
                             />
                         </div>
                         <div className="col-md-6">
                             <label className="form-label fw-bold mb-2" style={{ fontSize: '0.875rem', color: '#140d1b' }}>Filter by Department</label>
                             <select 
-                                className="form-select"
+                                className="form-select faculties-filter-select"
                                 value={filterDepartment}
                                 onChange={(e) => setFilterDepartment(e.target.value)}
-                                style={{
-                                    border: '1px solid #dacfe7',
-                                    borderRadius: '8px',
-                                    padding: '0.75rem',
-                                    fontSize: '0.875rem'
-                                }}
                             >
                                 <option value="">All Departments</option>
                                 {departments.map(dept => (
@@ -237,21 +214,14 @@ function FacultiesListFigma() {
                         </div>
                     </div>
                     {(filterDepartment || searchTerm) && (
-                        <div className="mt-3 pt-3" style={{ borderTop: '1px solid #e5e7eb' }}>
+                        <div className="mt-3 pt-3 faculties-filter-summary">
                             <div className="d-flex justify-content-between align-items-center">
-                                <small style={{ color: '#6b7280', fontSize: '0.875rem' }}>
+                                <small className="faculties-filter-summary-text">
                                     Showing <strong>{filteredFaculties.length}</strong> of <strong>{faculties.length}</strong> faculty members
                                 </small>
                                 <button 
-                                    className="btn btn-sm" 
+                                    className="btn btn-sm faculties-filter-clear-btn" 
                                     onClick={() => { setFilterDepartment(''); setSearchTerm(''); }}
-                                    style={{
-                                        color: '#ef4444',
-                                        border: 'none',
-                                        background: 'transparent',
-                                        fontSize: '0.875rem',
-                                        fontWeight: '500'
-                                    }}
                                 >
                                     Clear Filters
                                 </button>
@@ -262,16 +232,10 @@ function FacultiesListFigma() {
             </div>
 
             {/* Table Card */}
-            <div className="card" style={{ 
-                border: '1px solid #e5e7eb', 
-                borderRadius: '12px', 
-                backgroundColor: 'white',
-                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)',
-                overflow: 'hidden'
-            }}>
+            <div className="card faculties-table-card">
                 <div className="table-responsive">
                     <table className="table table-hover mb-0" style={{ borderCollapse: 'collapse' }}>
-                        <thead style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                        <thead className="faculties-table-header">
                             <tr>
                                 <th scope="col" style={{ 
                                     padding: '1rem 1.5rem', 
@@ -379,7 +343,7 @@ function FacultiesListFigma() {
                         <tbody>
                             {filteredFaculties.length === 0 ? (
                                 <tr>
-                                    <td colSpan="10" className="text-center py-5" style={{ color: '#9ca3af' }}>
+                                    <td colSpan="10" className="text-center py-5 faculties-no-results-cell">
                                         <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>👨‍🏫</div>
                                         <div style={{ fontSize: '0.875rem', fontWeight: '500' }}>No faculty members found</div>
                                         <div style={{ fontSize: '0.75rem', marginTop: '0.25rem' }}>Try adjusting your filters</div>
@@ -508,10 +472,10 @@ function FacultiesListFigma() {
 
             {/* Add/Edit Modal */}
             {showModal && (
-                <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)', overflowY: 'auto' }}>
-                    <div className="modal-dialog modal-lg" style={{ maxHeight: '90vh', margin: '1.75rem auto' }}>
+                <div className="modal show d-block faculties-modal-overlay" tabIndex="-1">
+                    <div className="modal-dialog modal-lg faculties-modal-dialog-scrollable">
                         <div className="modal-content">
-                            <div className="modal-header" style={{ backgroundColor: '#6f4c9a', color: 'white' }}>
+                            <div className="modal-header faculties-modal-header-colored">
                                 <h5 className="modal-title">{editMode ? 'Edit Faculty' : 'Add New Faculty'}</h5>
                                 <button type="button" className="btn-close btn-close-white" onClick={handleCloseModal}></button>
                             </div>

@@ -1,0 +1,92 @@
+.faculties-page {
+  background-color: #faf8fc;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.faculties-header-title {
+  color: #140d1b;
+}
+
+.faculties-header-subtitle {
+  font-size: 0.875rem;
+}
+
+.faculties-primary-btn {
+  background-color: #6f4c9a;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.faculties-primary-btn-icon {
+  font-size: 1.1rem;
+}
+
+.faculties-filter-card {
+  border: 1px solid #dacfe7;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.faculties-filter-body {
+  padding: 1.5rem;
+}
+
+.faculties-filter-input,
+.faculties-filter-select {
+  border: 1px solid #dacfe7;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.faculties-filter-summary {
+  border-top: 1px solid #e5e7eb;
+}
+
+.faculties-filter-summary-text {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.faculties-filter-clear-btn {
+  color: #ef4444;
+  border: none;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.faculties-table-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.faculties-table-header {
+  background-color: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.faculties-no-results-cell {
+  color: #9ca3af;
+}
+
+.faculties-modal-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+
+.faculties-modal-dialog-scrollable {
+  max-height: 90vh;
+  margin: 1.75rem auto;
+}
+
+.faculties-modal-header-colored {
+  background-color: #6f4c9a;
+  color: #ffffff;
+}
